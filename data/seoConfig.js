@@ -13,7 +13,7 @@ import { FAQS } from './faqs.js';
 export const SITE_URL = 'https://breadandbite.in';
 export const SITE_NAME = 'Bread & Bite';
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
-export const LASTMOD_DATE = '2026-11-26';
+export const LASTMOD_DATE = '2026-12-07';
 
 export const DEFAULT_GEO = {
   region: 'IN-MH',
@@ -187,8 +187,8 @@ export const STATIC_ROUTES_META = {
     geo: DEFAULT_GEO
   },
   '/reviews/': {
-    title: 'Customer Reviews | Bread & Bite Navi Mumbai',
-    description: 'We recently opened our cloud kitchen in Taloja, Navi Mumbai. Order today and share your honest review and food photo on WhatsApp.',
+    title: 'Customer Reviews & Google Ratings | Bread & Bite Navi Mumbai',
+    description: 'Read live customer reviews synced from our Google Business Profile in Taloja, Navi Mumbai, and rate your meal on Google.',
     keywords: 'bread and bite reviews, taloja cloud kitchen reviews, chicken keema reviews kharghar, navi mumbai food delivery feedback',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     geo: DEFAULT_GEO
@@ -310,6 +310,7 @@ export function buildRestaurantSchema(pageImage = DEFAULT_IMAGE) {
     servesCuisine: ['Mughlai', 'North Indian', 'Fast Food', 'Burgers', 'Desserts'],
     acceptsReservations: 'False',
     sameAs: [
+      'https://share.google/ox3zcbvcndYA6nPKP',
       'https://www.instagram.com/bread_and_bite/',
       'https://link.zomato.com/xqzv/rshare?id=10960061830563279',
       'https://www.swiggy.com/direct/brand/675246?source=swiggy-direct&subSource=generic'
@@ -327,7 +328,7 @@ export function buildRestaurantSchema(pageImage = DEFAULT_IMAGE) {
       latitude: 19.0647,
       longitude: 73.1209
     },
-    hasMap: 'https://maps.google.com/?q=Bread+and+Bite+Taloja+Navi+Mumbai+410208',
+    hasMap: 'https://share.google/ox3zcbvcndYA6nPKP',
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',

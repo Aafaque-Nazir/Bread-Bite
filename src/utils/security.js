@@ -5,6 +5,17 @@
  * and Buffer Overflow / URI truncation payloads.
  */
 
+function stripControlChars(str) {
+  let result = '';
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    if ((code >= 0x20 && code <= 0x7E) || code >= 0xA0) {
+      result += str[i];
+    }
+  }
+  return result;
+}
+
 /**
  * Strips dangerous HTML tags, control characters, and enforces strict length caps.
  * @param {any} input - Raw string or user input
@@ -13,9 +24,7 @@
  */
 export const sanitizeText = (input, maxLength = 250) => {
   if (typeof input !== 'string') return '';
-  return input
-    .replace(/[<>]/g, '') // Strip HTML angle brackets preventing markup injection
-    .replace(/[\u0000-\u001F\u007F-\u009F]/g, '') // Strip ASCII / Unicode control characters
+  return stripControlChars(input.replace(/[<>]/g, '')) // Strip HTML brackets and control chars
     .trim()
     .slice(0, maxLength);
 };

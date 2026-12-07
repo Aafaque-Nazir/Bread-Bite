@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaWhatsapp, FaMapMarkerAlt, FaClock, FaPaperPlane, FaCheckCircle, FaChevronDown, FaMotorcycle, FaArrowRight } from 'react-icons/fa';
+import { FaWhatsapp, FaMapMarkerAlt, FaClock, FaPaperPlane, FaCheckCircle, FaChevronDown, FaMotorcycle, FaArrowRight, FaGoogle, FaStar } from 'react-icons/fa';
 import { SiSwiggy, SiZomato } from 'react-icons/si';
 import SEO from "../src/components/SEO";
 import { FAQS } from '../data/faqs';
@@ -119,6 +119,27 @@ const Contact = () => {
                     </span>
                     <p className="text-base font-bold text-[#181411]">Taloja Phase 1, Navi Mumbai</p>
                     <p className="text-xs text-[#8C827A] mt-0.5">Serving Kharghar, Panvel & Belapur</p>
+                    <div className="flex flex-wrap items-center gap-3 mt-2 text-xs">
+                      <a
+                        href={ORDER_LINKS.googleProfile}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#B84A1C] hover:underline"
+                      >
+                        <FaGoogle size={11} />
+                        <span>Google Profile</span>
+                      </a>
+                      <span className="text-[#D9D1C7]">·</span>
+                      <a
+                        href={ORDER_LINKS.googleReview}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-semibold text-[#181411] hover:text-[#B84A1C] hover:underline"
+                      >
+                        <FaStar className="text-[#D97706]" size={11} />
+                        <span>Leave a Review</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 

@@ -151,7 +151,7 @@ const Menu = () => {
         {!isKitchenOpen && (
           <div className="bg-white border border-[#EAE4DC] rounded-2xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-2xs">
             <p className="text-[#574F4A] leading-relaxed">
-              <strong className="text-[#181411] font-semibold">Kitchen resting ({shortStatus}):</strong> Explore our menu and prepare your bag; online orders reopen during operational slots.
+              <strong className="text-[#181411] font-semibold">Kitchen resting ({shortStatus}):</strong> Add items to your bag and place an advance WhatsApp pre-order for our next cooking slot anytime.
             </p>
             <span className="text-[11px] font-bold text-[#8C827A] uppercase tracking-wider shrink-0 self-start sm:self-auto">
               Slots: 11:15am–3:30pm &amp; 7pm–10:15pm

@@ -1,8 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaStar, FaWhatsapp, FaUtensils, FaHeart, FaAward, FaCommentDots, FaArrowRight, FaCamera, FaMotorcycle } from 'react-icons/fa';
+import { FaStar, FaWhatsapp, FaHeart, FaCommentDots, FaMotorcycle, FaGoogle, FaExternalLinkAlt } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import SEO from "../src/components/SEO";
+import GoogleReviewsSection from "../src/components/GoogleReviewsSection";
+import { ORDER_LINKS } from "../data/orderLinks";
+import { STATIC_ROUTES_META } from "../data/seoConfig";
+
+const REVIEWS_META = STATIC_ROUTES_META['/reviews/'];
 
 /**
  * Reviews Page — "First Impressions / Wall of Fame Coming Soon"
@@ -26,17 +31,11 @@ const Reviews = () => {
   return (
     <section className="relative min-h-[calc(100vh-4.5rem)] bg-[#FAF7F2] pt-8 sm:pt-12 pb-24 px-4 sm:px-6 overflow-hidden text-[#181411]">
       <SEO
-        title="Customer Reviews & Ratings | Bread & Bite Navi Mumbai"
-        description="We recently opened our kitchen in Navi Mumbai! Order today, try our food, and share your review on WhatsApp to get featured."
+        title={REVIEWS_META.title}
+        description={REVIEWS_META.description}
         url="/reviews/"
-        keywords="bread and bite reviews, food review navi mumbai, taloja cloud kitchen reviews, chicken keema reviews kharghar, chicken korma panvel"
+        keywords={REVIEWS_META.keywords}
       />
-
-      {/* Background Soft Glows */}
-      <div className="absolute inset-0 pointer-events-none opacity-40">
-        <div className="absolute top-10 right-1/4 w-[420px] h-[420px] bg-[#F4EFE6] rounded-full blur-[100px]" />
-        <div className="absolute bottom-20 left-10 w-[380px] h-[380px] bg-[#FDF3ED] rounded-full blur-[100px]" />
-      </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Header Section */}
@@ -44,7 +43,7 @@ const Reviews = () => {
           initial="hidden"
           animate="show"
           variants={stagger}
-          className="text-center max-w-3xl mx-auto mb-12 sm:mb-16"
+          className="text-center max-w-3xl mx-auto mb-10 sm:mb-14"
         >
           {/* Heading */}
           <motion.h1 variants={fadeIn} className="text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight font-heading leading-[1.1] mb-4 text-[#181411]">
@@ -56,9 +55,14 @@ const Reviews = () => {
 
           {/* Subtitle */}
           <motion.p variants={fadeIn} className="text-xs sm:text-base text-[#574F4A] max-w-xl mx-auto leading-relaxed">
-            We recently started our cloud kitchen in Navi Mumbai. Rather than showing fake ratings, we want <strong>100% genuine customer reviews</strong>. Order your meal, taste our food, and share your honest feedback.
+            Every rating here is synced live from our <strong>Google Business Profile</strong>. Order your meal, taste our food, and leave an honest Google review or share a photo on WhatsApp.
           </motion.p>
         </motion.div>
+
+        {/* Live Synced Google Reviews */}
+        <div className="mb-14 sm:mb-20">
+          <GoogleReviewsSection variant="full" maxReviews={15} />
+        </div>
 
         {/* Central Spotlight Box */}
         <motion.div
@@ -80,33 +84,47 @@ const Reviews = () => {
             </h2>
 
             <p className="text-xs sm:text-sm text-[#574F4A] max-w-md mx-auto leading-relaxed mb-6">
-              "Tried our 500g Chicken Keema, Chicken Korma, hot Tandoori Roti, soft Pav, or burgers? Tell us honestly how it tasted. We share real customer feedback right here."
+              "Tried our 500g Chicken Keema, Chicken Korma, hot Tandoori Roti, soft Pav, or burgers? Leave a quick rating on Google or send your food photo to our kitchen on WhatsApp."
             </p>
 
             <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
               <a
+                href={ORDER_LINKS.googleReview}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto btn-primary py-3 px-6 text-xs uppercase tracking-wider font-bold shadow-tactile-sm justify-center"
+              >
+                <FaGoogle size={13} />
+                <span>Rate Us on Google</span>
+              </a>
+
+              <a
                 href={reviewWhatsAppLink}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
-                className="w-full sm:w-auto btn-primary py-3 px-6 text-xs uppercase tracking-wider font-bold shadow-tactile-sm justify-center"
-              >
-                <FaCommentDots size={14} />
-                <span>Send Review on WhatsApp</span>
-              </a>
-
-              <Link
-                to="/menu/"
                 className="w-full sm:w-auto btn-outline py-3 px-5 text-xs uppercase tracking-wider font-bold justify-center"
               >
-                <span>Order Food First</span>
-                <FaArrowRight size={10} />
-              </Link>
+                <FaCommentDots size={14} />
+                <span>Send Photo on WhatsApp</span>
+              </a>
             </div>
 
-            <div className="pt-6 mt-6 border-t border-[#EAE4DC] flex items-center justify-center gap-6 text-[11px] text-[#8C827A]">
+            <div className="mt-4">
+              <a
+                href={ORDER_LINKS.googleProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B84A1C] hover:underline"
+              >
+                <span>Open Bread &amp; Bite Google Business Profile</span>
+                <FaExternalLinkAlt size={10} />
+              </a>
+            </div>
+
+            <div className="pt-6 mt-6 border-t border-[#EAE4DC] flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-[11px] text-[#8C827A]">
               <span className="flex items-center gap-1.5">
                 <FaMotorcycle className="text-[#B84A1C]" />
-                <span>Taloja, Kharghar & Panvel</span>
+                <span>Taloja, Kharghar &amp; Panvel</span>
               </span>
               <span>•</span>
               <span className="flex items-center gap-1.5">
@@ -116,65 +134,6 @@ const Reviews = () => {
             </div>
           </div>
         </motion.div>
-
-        {/* 3 Perks Grid */}
-        <div className="mb-14 sm:mb-20">
-          <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-            <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#B84A1C] block mb-1.5">
-              Why Share Feedback?
-            </span>
-            <h3 className="text-xl sm:text-3xl font-bold font-heading text-[#181411]">
-              Simple Reasons to <span className="font-italic-accent text-[#B84A1C]">Review</span>
-            </h3>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
-            {[
-              {
-                icon: <FaUtensils className="text-[#B84A1C]" size={20} />,
-                badge: "Direct Feedback",
-                title: "Help Us Improve",
-                desc: "Tell our kitchen team what you loved and what we can make better. We cook our food based on what you actually like."
-              },
-              {
-                icon: <FaCamera className="text-[#2A6A4E]" size={20} />,
-                badge: "Customer Photos",
-                title: "Get Featured",
-                desc: "Send us a photo of your food on WhatsApp with your name. We feature real customer photos right here on the website."
-              },
-              {
-                icon: <FaAward className="text-[#D97706]" size={20} />,
-                badge: "Special Discount",
-                title: "Discount on Next Order",
-                desc: "Send us your honest feedback after your order and get a discount code on your next food order."
-              }
-            ].map((perk, i) => (
-              <motion.div
-                key={perk.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="artisan-card rounded-2xl p-6 sm:p-7 bg-white flex flex-col justify-between border border-[#EAE4DC]"
-              >
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-[#FAF7F2] border border-[#EAE4DC] flex items-center justify-center mb-4">
-                    {perk.icon}
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C827A] block mb-1">
-                    {perk.badge}
-                  </span>
-                  <h4 className="text-base sm:text-lg font-bold font-heading text-[#181411] mb-2">
-                    {perk.title}
-                  </h4>
-                  <p className="text-xs text-[#574F4A] leading-relaxed">
-                    {perk.desc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
 
         {/* Bottom Concierge Card */}
         <motion.div

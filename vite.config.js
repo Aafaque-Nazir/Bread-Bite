@@ -1,6 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { ORDER_LINKS } from './data/orderLinks.js'
+
+const featurableProxy = {
+  '/api/google-reviews': {
+    target: 'https://featurable.com',
+    changeOrigin: true,
+    rewrite: () => `/api/v1/widgets/${ORDER_LINKS.featurableWidgetId}`,
+  },
+};
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -9,6 +18,10 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 5173,
     open: true,
+    proxy: featurableProxy,
+  },
+  preview: {
+    proxy: featurableProxy,
   },
   build: {
     rollupOptions: {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaInstagram, FaWhatsapp, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaHeart } from 'react-icons/fa';
+import { FaInstagram, FaWhatsapp, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaGoogle, FaStar } from 'react-icons/fa';
 import { SiSwiggy, SiZomato } from 'react-icons/si';
 import { NavLink } from 'react-router-dom';
 import { LOCATIONS } from '../../data/locations';
@@ -76,6 +76,25 @@ const Footer = () => {
                 >
                   <FaInstagram size={15} />
                 </a>
+                <a
+                  href={ORDER_LINKS.googleProfile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Bread & Bite Google Business Profile"
+                  className="w-9 h-9 rounded-full bg-[#26211D] border border-white/5 flex items-center justify-center text-[#EAE4DC] hover:bg-[#4285F4] hover:text-white transition-all"
+                >
+                  <FaGoogle size={14} />
+                </a>
+                <a
+                  href={ORDER_LINKS.googleReview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Rate Bread & Bite on Google"
+                  className="inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-[#26211D] border border-white/10 text-xs font-semibold text-[#EAE4DC] hover:border-[#D97706] hover:text-white transition-all"
+                >
+                  <FaStar className="text-[#D97706]" size={11} />
+                  <span>Rate on Google</span>
+                </a>
               </div>
             </div>
           </div>
@@ -134,7 +153,14 @@ const Footer = () => {
             <ul className="space-y-3.5 text-xs text-[#A89E94]">
               <li className="flex items-start gap-2.5">
                 <FaMapMarkerAlt className="text-[#B84A1C] mt-0.5 shrink-0" size={13} />
-                <span>Shop 12, Ground Floor, Sector 11, Taloja Phase 1, Navi Mumbai 410208</span>
+                <a
+                  href={ORDER_LINKS.googleProfile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Shop 12, Ground Floor, Sector 11, Taloja Phase 1, Navi Mumbai 410208
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <FaClock className="text-[#B84A1C] mt-0.5 shrink-0" size={13} />

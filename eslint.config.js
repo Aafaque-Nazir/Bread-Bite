@@ -47,4 +47,12 @@ export default [
       'react-refresh/only-export-components': 'off',
     },
   },
+  {
+    files: ['scripts/**/*.js', 'vite.config.js', 'netlify/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
 ]

@@ -60,19 +60,19 @@ export const getKitchenStatus = () => {
 
   try {
     const now = new Date();
-    // Convert current time accurately to Asia/Kolkata (IST)
+    // Convert current time accurately to Asia/Kolkata (IST) using 0-23 hour cycle
     const istFormatter = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Kolkata',
       hour: 'numeric',
       minute: 'numeric',
-      hour12: false
+      hourCycle: 'h23'
     });
 
     const parts = istFormatter.formatToParts(now);
     const hourPart = parts.find((p) => p.type === 'hour');
     const minutePart = parts.find((p) => p.type === 'minute');
 
-    const currentHour = parseInt(hourPart?.value || '0', 10);
+    const currentHour = parseInt(hourPart?.value || '0', 10) % 24;
     const currentMinute = parseInt(minutePart?.value || '0', 10);
     const currentMinutes = currentHour * 60 + currentMinute;
 

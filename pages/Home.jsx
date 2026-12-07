@@ -5,6 +5,7 @@ import { SiSwiggy, SiZomato } from "react-icons/si";
 import { useKitchenStatus } from "../src/hooks/useKitchenStatus";
 import { NavLink, Link } from "react-router-dom";
 import SEO from "../src/components/SEO";
+import GoogleReviewsSection from "../src/components/GoogleReviewsSection";
 import ImageWithLoader from "../src/components/ImageWithLoader";
 import menuItems from "../data/MenuItems";
 import { useCart } from '../src/context/CartContext';
@@ -644,9 +645,18 @@ const Home = () => {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════
+          GOOGLE REVIEWS SOCIAL PROOF
+      ═══════════════════════════════════════════════════════════════════ */}
+      <section className="py-16 sm:py-24 bg-[#FAF7F2] relative border-b border-[#EAE4DC]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <GoogleReviewsSection variant="compact" maxReviews={3} />
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════
           FINAL ORDER CALLOUT
       ═══════════════════════════════════════════════════════════════════ */}
-      <section className="py-16 sm:py-24 bg-[#FAF7F2] relative">
+      <section className="py-16 sm:py-24 bg-white relative">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#B84A1C] block mb-2">
             Hungry Right Now?

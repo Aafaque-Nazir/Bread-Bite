@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FaWhatsapp, FaInstagram, FaCheckCircle, FaReceipt, FaMotorcycle, FaArrowLeft } from 'react-icons/fa';
+import { FaWhatsapp, FaInstagram, FaCheckCircle, FaReceipt, FaMotorcycle, FaArrowLeft, FaStar } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import SEO from '../src/components/SEO';
-import { sanitizeSafeUrl, safeParseJSON, sanitizeText } from '../src/utils/security';
+import { ORDER_LINKS } from '../data/orderLinks';
+import { sanitizeSafeUrl, safeParseJSON } from '../src/utils/security';
 
 const ThankYou = () => {
   const location = useLocation();
@@ -93,7 +94,7 @@ const ThankYou = () => {
             </>
           )}
 
-          <div className="flex flex-col sm:flex-row gap-3 items-center justify-center mb-8">
+          <div className="flex flex-col sm:flex-row gap-3 items-center justify-center mb-6">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -111,6 +112,18 @@ const ThankYou = () => {
             >
               <FaInstagram size={16} />
               <span>Instagram</span>
+            </a>
+          </div>
+
+          <div className="mb-6 pt-5 border-t border-[#EAE4DC]">
+            <a
+              href={ORDER_LINKS.googleReview}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-[#574F4A] hover:text-[#B84A1C] transition-colors"
+            >
+              <FaStar className="text-[#D97706]" size={12} />
+              <span>Ordered from us earlier? Rate Bread &amp; Bite on Google</span>
             </a>
           </div>
 

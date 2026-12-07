@@ -7,7 +7,7 @@ import { useKitchenStatus } from '../hooks/useKitchenStatus';
 
 const CartSidebar = () => {
   const { isCartOpen, toggleCart, cart, updateQuantity, cartTotal, clearCart } = useCart();
-  const { isOpen: isKitchenOpen, shortStatus } = useKitchenStatus();
+  const { isOpen: isKitchenOpen, reopenTimeStr } = useKitchenStatus();
 
   useEffect(() => {
     if (isCartOpen) {
@@ -186,7 +186,7 @@ const CartSidebar = () => {
                 {/* Plain Text Status if Resting (NO DOTS, NO BOXES, NO BLINKERS) */}
                 {!isKitchenOpen && (
                   <p className="text-center text-[11px] text-[#8C827A] leading-snug">
-                    Next kitchen slot opens at {shortStatus || '7:00 PM'}. Pre-orders accepted.
+                    Next kitchen slot opens at {reopenTimeStr || '7:00 PM'}. Pre-orders accepted.
                   </p>
                 )}
 

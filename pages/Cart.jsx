@@ -311,7 +311,7 @@ const Cart = () => {
                 Kitchen Currently Resting
               </h3>
               <p className="text-xs text-[#574F4A] mt-1 leading-relaxed">
-                Daily slots: <strong>Lunch: 11:15 AM – 3:30 PM</strong> &amp; <strong>Dinner: 7:00 PM – 10:15 PM IST</strong>. Your items remain saved in your bag; checkout unlocks during open slots ({shortStatus}).
+                Daily slots: <strong>Lunch: 11:15 AM – 3:30 PM</strong> &amp; <strong>Dinner: 7:00 PM – 10:15 PM IST</strong>. Your items are saved and you can place an advance pre-order below for the {reopenTimeStr || 'next'} slot ({shortStatus}).
               </p>
             </div>
             <a
