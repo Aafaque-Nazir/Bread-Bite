@@ -9,6 +9,7 @@ import { LOCATIONS } from '../data/locations';
 import { ORDER_LINKS } from '../data/orderLinks';
 import { STATIC_ROUTES_META } from '../data/seoConfig';
 import { sanitizeText, sanitizeSafeUrl, isValidIndianPhone, sanitizePhone } from '../src/utils/security';
+import { EVENTS, trackEvent } from '../src/utils/analytics';
 import toast from 'react-hot-toast';
 
 const CONTACT_META = STATIC_ROUTES_META['/contact/'];
@@ -47,6 +48,7 @@ const Contact = () => {
     const rawWhatsappUrl = `https://wa.me/919325629256?text=${encodeURIComponent(inquiryText)}`;
     const whatsappUrl = sanitizeSafeUrl(rawWhatsappUrl, 'https://wa.me/919325629256');
 
+    trackEvent(EVENTS.WHATSAPP_ORDER_CLICK);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setIsSubmitting(false);
     setIsSubmitted(true);

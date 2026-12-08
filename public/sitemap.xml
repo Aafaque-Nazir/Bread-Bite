@@ -9,7 +9,7 @@
 
   <url>
     <loc>https://breadandbite.in/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -26,7 +26,7 @@
     </image:image>
     <image:image>
       <image:loc>https://breadandbite.in/images/random-chicken-gravy.webp</image:loc>
-      <image:title>Chef&apos;s Daily Special Chicken Gravy (500g) - Bread &amp; Bite Navi Mumbai</image:title>
+      <image:title>Homestyle Chicken Gravy (500g) - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>500g chef&apos;s daily special chicken curry cooked homestyle with rich traditional spices and thick masala gravy.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
@@ -39,7 +39,7 @@
     <image:image>
       <image:loc>https://breadandbite.in/images/pav.webp</image:loc>
       <image:title>Soft Bakery Ladi Pav (4 pcs) - Bread &amp; Bite Navi Mumbai</image:title>
-      <image:caption>Set of 4 soft, fresh golden ladi pavs. The classic pair with hot Chicken Keema.</image:caption>
+      <image:caption>Set of 4 soft, fresh golden ladi pavs (laadi pav) for ₹30. The classic Mumbai bakery pair with hot Chicken Keema.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
@@ -55,7 +55,7 @@
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://breadandbite.in/images/crispy-chicken-burger.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/crispy-chicken-burger.webp</image:loc>
       <image:title>Crispy Chicken Burger - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>Crispy spiced chicken patty with shredded lettuce, sliced onions, and creamy mayo in a toasted bun.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
@@ -64,7 +64,7 @@
 
   <url>
     <loc>https://breadandbite.in/menu/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -81,7 +81,7 @@
     </image:image>
     <image:image>
       <image:loc>https://breadandbite.in/images/random-chicken-gravy.webp</image:loc>
-      <image:title>Chef&apos;s Daily Special Chicken Gravy (500g) - Bread &amp; Bite Menu</image:title>
+      <image:title>Homestyle Chicken Gravy (500g) - Bread &amp; Bite Menu</image:title>
       <image:caption>500g chef&apos;s daily special chicken curry cooked homestyle with rich traditional spices and thick masala gravy.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
@@ -94,7 +94,7 @@
     <image:image>
       <image:loc>https://breadandbite.in/images/pav.webp</image:loc>
       <image:title>Soft Bakery Ladi Pav (4 pcs) - Bread &amp; Bite Menu</image:title>
-      <image:caption>Set of 4 soft, fresh golden ladi pavs. The classic pair with hot Chicken Keema.</image:caption>
+      <image:caption>Set of 4 soft, fresh golden ladi pavs (laadi pav) for ₹30. The classic Mumbai bakery pair with hot Chicken Keema.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
@@ -110,31 +110,31 @@
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://breadandbite.in/images/crispy-chicken-burger.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/crispy-chicken-burger.webp</image:loc>
       <image:title>Crispy Chicken Burger - Bread &amp; Bite Menu</image:title>
       <image:caption>Crispy spiced chicken patty with shredded lettuce, sliced onions, and creamy mayo in a toasted bun.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://breadandbite.in/images/keema-pav-meal.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/keema-pav-meal.webp</image:loc>
       <image:title>Keema Pav Meal Combo - Bread &amp; Bite Menu</image:title>
       <image:caption>500g Chicken Keema Boneless served with 4 soft ladi pavs. Filling meal for 2 people.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://breadandbite.in/images/chicken-korma-roti-meal.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/chicken-korma-roti-meal.webp</image:loc>
       <image:title>Chicken Korma &amp; Roti Meal - Bread &amp; Bite Menu</image:title>
       <image:caption>500g Chicken Korma served with 2 hot tandoori rotis. Complete lunch or dinner meal.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://breadandbite.in/images/burger-fries-combo.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/burger-fries-combo.webp</image:loc>
       <image:title>Burger &amp; Fries Combo - Bread &amp; Bite Menu</image:title>
       <image:caption>1 Crispy Chicken Burger served with hot salted French fries (200g).</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://breadandbite.in/images/choco-lava-cake.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/choco-lava-cake.webp</image:loc>
       <image:title>Warm Choco Lava Cake - Bread &amp; Bite Menu</image:title>
       <image:caption>Decadent chocolate cake with a rich, molten gooey chocolate fudge centre. Served fresh and warm.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
@@ -143,49 +143,56 @@
 
   <url>
     <loc>https://breadandbite.in/party-orders/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://breadandbite.in/office-lunch-navi-mumbai/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://breadandbite.in/about/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
     <loc>https://breadandbite.in/reviews/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.60</priority>
   </url>
 
   <url>
     <loc>https://breadandbite.in/contact/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
 
   <url>
     <loc>https://breadandbite.in/privacy/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
 
   <url>
     <loc>https://breadandbite.in/terms/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
 
   <url>
     <loc>https://breadandbite.in/menu/chicken-keema-boneless-500g/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -198,7 +205,7 @@
 
   <url>
     <loc>https://breadandbite.in/menu/chicken-korma-500g/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -211,12 +218,12 @@
 
   <url>
     <loc>https://breadandbite.in/menu/random-chicken-gravy-500g/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://breadandbite.in/images/random-chicken-gravy.webp</image:loc>
-      <image:title>Chef&apos;s Daily Special Chicken Gravy (500g) - Bread &amp; Bite Navi Mumbai</image:title>
+      <image:title>Homestyle Chicken Gravy (500g) - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>500g chef&apos;s daily special chicken curry cooked homestyle with rich traditional spices and thick masala gravy.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
@@ -224,7 +231,7 @@
 
   <url>
     <loc>https://breadandbite.in/menu/tandoori-roti/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -237,20 +244,20 @@
 
   <url>
     <loc>https://breadandbite.in/menu/ladi-pav-4-pieces/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://breadandbite.in/images/pav.webp</image:loc>
       <image:title>Soft Bakery Ladi Pav (4 pcs) - Bread &amp; Bite Navi Mumbai</image:title>
-      <image:caption>Set of 4 soft, fresh golden ladi pavs. The classic pair with hot Chicken Keema.</image:caption>
+      <image:caption>Set of 4 soft, fresh golden ladi pavs (laadi pav) for ₹30. The classic Mumbai bakery pair with hot Chicken Keema.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
     </image:image>
   </url>
 
   <url>
     <loc>https://breadandbite.in/menu/french-fries-200g/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -263,7 +270,7 @@
 
   <url>
     <loc>https://breadandbite.in/menu/plain-maggi/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -276,11 +283,11 @@
 
   <url>
     <loc>https://breadandbite.in/menu/crispy-chicken-burger/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://breadandbite.in/images/crispy-chicken-burger.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/crispy-chicken-burger.webp</image:loc>
       <image:title>Crispy Chicken Burger - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>Crispy spiced chicken patty with shredded lettuce, sliced onions, and creamy mayo in a toasted bun.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
@@ -289,11 +296,11 @@
 
   <url>
     <loc>https://breadandbite.in/menu/keema-pav-meal/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://breadandbite.in/images/keema-pav-meal.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/keema-pav-meal.webp</image:loc>
       <image:title>Keema Pav Meal Combo - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>500g Chicken Keema Boneless served with 4 soft ladi pavs. Filling meal for 2 people.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
@@ -302,11 +309,11 @@
 
   <url>
     <loc>https://breadandbite.in/menu/chicken-korma-roti-meal/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://breadandbite.in/images/chicken-korma-roti-meal.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/chicken-korma-roti-meal.webp</image:loc>
       <image:title>Chicken Korma &amp; Roti Meal - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>500g Chicken Korma served with 2 hot tandoori rotis. Complete lunch or dinner meal.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
@@ -315,11 +322,11 @@
 
   <url>
     <loc>https://breadandbite.in/menu/burger-fries-combo/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://breadandbite.in/images/burger-fries-combo.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/burger-fries-combo.webp</image:loc>
       <image:title>Burger &amp; Fries Combo - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>1 Crispy Chicken Burger served with hot salted French fries (200g).</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
@@ -328,11 +335,11 @@
 
   <url>
     <loc>https://breadandbite.in/menu/choco-lava-cake/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://breadandbite.in/images/choco-lava-cake.jpg</image:loc>
+      <image:loc>https://breadandbite.in/images/choco-lava-cake.webp</image:loc>
       <image:title>Warm Choco Lava Cake - Bread &amp; Bite Navi Mumbai</image:title>
       <image:caption>Decadent chocolate cake with a rich, molten gooey chocolate fudge centre. Served fresh and warm.</image:caption>
       <image:geo_location>Taloja, Navi Mumbai, Maharashtra, India</image:geo_location>
@@ -341,7 +348,7 @@
 
   <url>
     <loc>https://breadandbite.in/kharghar/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -360,7 +367,7 @@
 
   <url>
     <loc>https://breadandbite.in/panvel/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -379,7 +386,7 @@
 
   <url>
     <loc>https://breadandbite.in/kamothe/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -398,7 +405,7 @@
 
   <url>
     <loc>https://breadandbite.in/kalamboli/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -417,7 +424,7 @@
 
   <url>
     <loc>https://breadandbite.in/taloja/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -436,7 +443,7 @@
 
   <url>
     <loc>https://breadandbite.in/cbd-belapur/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
     <image:image>

@@ -14,58 +14,25 @@ import { FAQS } from '../data/faqs';
 import { LOCATIONS } from '../data/locations';
 import { ORDER_LINKS } from '../data/orderLinks';
 import { STATIC_ROUTES_META } from '../data/seoConfig';
+import { EVENTS, trackEvent } from '../src/utils/analytics';
 
 const HOME_META = STATIC_ROUTES_META['/'];
-
-const HOME_COMBOS = [
-  {
-    id: 9,
-    slug: 'keema-pav-meal',
-    name: 'Keema Pav Meal',
-    description: 'Chicken Keema Boneless (500g) + 4 Fresh Soft Pavs. The classic Mumbai comfort pairing.',
-    price: 219,
-    originalPrice: 229,
-    discount: 'Save ₹10',
-    image: '/images/keema-pav-meal.jpg',
-    category: 'Combos',
-    type: 'Non-Veg'
-  },
-  {
-    id: 10,
-    slug: 'chicken-korma-roti-meal',
-    name: 'Chicken Korma & Roti Meal',
-    description: 'Chicken Korma (500g) + 2 Fresh Tandoori Rotis. Complete, satisfying lunch or dinner.',
-    price: 249,
-    originalPrice: 259,
-    discount: 'Save ₹10',
-    image: '/images/chicken-korma-roti-meal.jpg?v=2',
-    category: 'Combos',
-    type: 'Non-Veg'
-  }
-];
+const HOME_COMBOS = menuItems.filter(
+  (item) => item.slug === 'keema-pav-meal' || item.slug === 'chicken-korma-roti-meal'
+);
 
 const Home = () => {
   const { addToCart, updateQuantity, cart } = useCart();
-  const { isOpen: isKitchenOpen } = useKitchenStatus();
+  const { isOpen: isKitchenOpen, reopenTimeStr } = useKitchenStatus();
   const [selectedItem, setSelectedItem] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const whatsappLink = isKitchenOpen
     ? "https://wa.me/919325629256?text=Hi%2C%20I%20want%20to%20order%20from%20Bread%20%26%20Bite!"
-    : "https://wa.me/919325629256?text=Hi%20Bread%20%26%20Bite%2C%20I%20have%20an%20inquiry%20regarding%20advance%20orders%20or%20catering.";
+    : "https://wa.me/919325629256?text=Hi%20Bread%20%26%20Bite%2C%20I%20want%20to%20pre-order%20for%20the%20next%20kitchen%20slot.";
 
   const bestsellers = useMemo(() => {
     return menuItems.filter(item => item.isBestSeller).slice(0, 4);
   }, []);
-
-  const fadeUp = {
-    hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } }
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.08 } }
-  };
 
   return (
     <>
@@ -83,59 +50,56 @@ const Home = () => {
       <section className="relative flex items-center pt-4 pb-8 sm:pt-6 sm:pb-12 lg:pt-7 lg:pb-14 bg-[#FAF7F2] overflow-hidden border-b border-[#EAE4DC]">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left: Content (7 cols) */}
-            <motion.div
-              initial="hidden"
-              animate="show"
-              variants={staggerContainer}
-              className="lg:col-span-7 space-y-3 sm:space-y-4"
-            >
-              <motion.span variants={fadeUp} className="text-xs uppercase tracking-widest font-bold text-[#B84A1C] block">
-                Cloud Kitchen · Navi Mumbai
-              </motion.span>
+            {/* Left: Content (7 cols) — renders immediately with zero initial opacity delay */}
+            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+              <span className="text-xs uppercase tracking-widest font-bold text-[#B84A1C] block">
+                Taloja Phase 1 Cloud Kitchen · Navi Mumbai
+              </span>
 
               {/* Main Headline */}
-              <motion.h1 variants={fadeUp} className="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-[#181411] leading-[1.12] font-heading">
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-[#181411] leading-[1.12] font-heading">
                 Homestyle Chicken Keema &amp; Korma, <br />
                 <span className="font-italic-accent text-[#B84A1C]">
                   Full 500g Portions in Navi Mumbai.
                 </span>
-              </motion.h1>
+              </h1>
 
               {/* Subheadline */}
-              <motion.p variants={fadeUp} className="text-xs sm:text-sm text-[#574F4A] max-w-lg leading-relaxed">
-                Fresh Chicken Keema, rich Chicken Korma, hot Tandoori Rotis, and soft Pavs — cooked fresh on every order and delivered hot across Navi Mumbai.
-              </motion.p>
+              <p className="text-xs sm:text-sm text-[#574F4A] max-w-lg leading-relaxed">
+                Fresh 500g Chicken Keema (Kheema), rich Chicken Korma, hot Tandoori Rotis, and soft Ladi Pavs — zero packaging fees, cooked fresh on order.
+              </p>
 
               {/* Action Buttons & Food Apps */}
-              <motion.div variants={fadeUp} className="space-y-2.5 pt-0.5">
+              <div className="space-y-2.5 pt-0.5">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <NavLink
                     to="/menu/"
                     className="btn-primary py-2.5 px-6 text-xs uppercase tracking-wider font-bold shadow-tactile-sm justify-center"
                   >
                     <FaUtensils className="text-xs" />
-                    <span>View Menu</span>
+                    <span>View Menu &amp; Prices</span>
                   </NavLink>
 
                   <a
                     href={whatsappLink}
                     target="_blank"
                     rel="nofollow noopener noreferrer"
-                    className="btn-outline py-2.5 px-5 text-xs uppercase tracking-wider font-bold hover:border-[#25D366] hover:text-[#25D366] justify-center"
+                    onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
+                    className="btn-outline py-2.5 px-5 text-xs uppercase tracking-wider font-bold justify-center"
                   >
-                    <FaWhatsapp className="text-base text-[#25D366]" />
-                    <span>Order on WhatsApp</span>
+                    <FaWhatsapp className="text-base text-[#181411]" />
+                    <span>{isKitchenOpen ? 'Order on WhatsApp' : `Pre-Order (${reopenTimeStr || 'Next Slot'})`}</span>
                   </a>
                 </div>
 
                 {/* Swiggy & Zomato Links */}
-                <div className="flex items-center gap-3 pt-0.5 text-xs text-[#574F4A]">
+                <div className="flex flex-wrap items-center gap-3 pt-0.5 text-xs text-[#574F4A]">
                   <span className="font-medium">Also order on:</span>
                   <a
                     href={ORDER_LINKS.swiggy}
                     target="_blank"
                     rel="nofollow noopener noreferrer"
+                    onClick={() => trackEvent(EVENTS.SWIGGY_CLICK)}
                     className="font-bold text-[#FC8019] hover:underline flex items-center gap-1"
                   >
                     <SiSwiggy /> Swiggy
@@ -145,29 +109,34 @@ const Home = () => {
                     href={ORDER_LINKS.zomato}
                     target="_blank"
                     rel="nofollow noopener noreferrer"
+                    onClick={() => trackEvent(EVENTS.ZOMATO_CLICK)}
                     className="font-bold text-[#E23744] hover:underline flex items-center gap-1"
                   >
                     <SiZomato /> Zomato
                   </a>
+                  <span>·</span>
+                  <Link to="/office-lunch-navi-mumbai/" className="font-semibold text-[#B84A1C] hover:underline">
+                    Office Lunch
+                  </Link>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Normal Proof Points */}
-              <motion.div variants={fadeUp} className="pt-3 sm:pt-4 border-t border-[#EAE4DC] grid grid-cols-3 gap-3 sm:gap-6">
+              <div className="pt-3 sm:pt-4 border-t border-[#EAE4DC] grid grid-cols-3 gap-3 sm:gap-6">
                 <div>
                   <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#181411]">
                     <FaFire className="text-[#B84A1C]" />
                     <span>500g Portions</span>
                   </div>
-                  <span className="text-[#8C827A] text-[11px] mt-0.5 block">Serves 2 people</span>
+                  <span className="text-[#8C827A] text-[11px] mt-0.5 block">Serves 2 adults</span>
                 </div>
 
                 <div className="border-l border-[#EAE4DC] pl-3 sm:pl-6">
                   <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#181411]">
                     <FaMotorcycle className="text-[#B84A1C]" />
-                    <span>20–35 Mins</span>
+                    <span>10–35 Mins</span>
                   </div>
-                  <span className="text-[#8C827A] text-[11px] mt-0.5 block">Fast delivery</span>
+                  <span className="text-[#8C827A] text-[11px] mt-0.5 block">₹0 packaging fee</span>
                 </div>
 
                 <div className="border-l border-[#EAE4DC] pl-3 sm:pl-6">
@@ -177,21 +146,16 @@ const Home = () => {
                   </div>
                   <span className="text-[#8C827A] text-[11px] mt-0.5 block">Fresh chicken daily</span>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Right: Clean Food Image */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-5 relative mt-1 lg:mt-0"
-            >
+            <div className="lg:col-span-5 relative mt-1 lg:mt-0">
               <div className="max-w-sm sm:max-w-md mx-auto lg:max-w-none rounded-3xl bg-white border border-[#EAE4DC] p-2.5 sm:p-3 shadow-tactile-md overflow-hidden">
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#F4EFE6]">
                   <img
                     src="/images/chicken-keema.webp"
-                    alt="Chicken Keema Boneless 500g delivered hot in Navi Mumbai"
+                    alt="Chicken Keema Boneless 500g (Chicken Kheema) delivered hot in Navi Mumbai"
                     width={800}
                     height={600}
                     fetchPriority="high"
@@ -219,7 +183,7 @@ const Home = () => {
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -242,7 +206,7 @@ const Home = () => {
               </p>
             </div>
             <NavLink
-              to="/menu/?category=combos"
+              to="/menu/?category=Combos"
               className="btn-outline self-start sm:self-auto text-xs py-2 px-4.5"
             >
               <span>View All Combos</span>
@@ -358,11 +322,11 @@ const Home = () => {
               { name: "Chicken Gravies", id: "Gravy", img: "/images/chicken-korma.webp", count: "500g Portions", note: "Keema & Korma" },
               { name: "Roti & Pav", id: "Roti", img: "/images/tandoori-roti.webp", count: "Fresh Baked", note: "Tandoori & Ladi Pav" },
               { name: "Snacks", id: "Snacks", img: "/images/french-fries.webp", count: "Fries & Maggi", note: "Crispy & Hot" },
-              { name: "Burgers", id: "Burgers", img: "/images/crispy-chicken-burger.jpg", count: "Juicy Patty", note: "Crispy Chicken" },
-              { name: "Warm Desserts", id: "Dessert", img: "/images/choco-lava-cake.jpg", count: "Molten Center", note: "Choco Lava Cake" }
+              { name: "Burgers", id: "Burgers", img: "/images/crispy-chicken-burger.webp", count: "Juicy Patty", note: "Crispy Chicken" },
+              { name: "Warm Desserts", id: "Dessert", img: "/images/choco-lava-cake.webp", count: "Molten Center", note: "Choco Lava Cake" }
             ].map((cat, i) => (
               <NavLink
-                to={`/menu/?category=${cat.id.toLowerCase()}`}
+                to={`/menu/?category=${cat.id}`}
                 key={i}
                 className="group artisan-card rounded-2xl overflow-hidden p-2.5 sm:p-3.5 block"
               >
@@ -516,6 +480,56 @@ const Home = () => {
                 </div>
               );
             })}
+          </div>
+
+          {/* Direct Kitchen vs Food Delivery Apps Comparison */}
+          <div className="mt-12 sm:mt-16 rounded-3xl bg-[#FAF7F2] border border-[#EAE4DC] p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <span className="text-[11px] uppercase tracking-[0.2em] font-bold text-[#B84A1C] block mb-1.5">
+                  Direct Kitchen Standard
+                </span>
+                <h2 className="text-xl sm:text-3xl font-bold text-[#181411] font-heading">
+                  Why 500g Direct Orders <span className="font-italic-accent text-[#B84A1C]">Beat Delivery Apps</span>
+                </h2>
+              </div>
+              <Link
+                to="/office-lunch-navi-mumbai/"
+                className="text-xs font-semibold text-[#B84A1C] hover:underline inline-flex items-center gap-1.5 shrink-0"
+              >
+                <span>Need daily office lunch?</span>
+                <FaArrowRight size={9} />
+              </Link>
+            </div>
+
+            <div className="overflow-x-auto bg-white rounded-2xl border border-[#EAE4DC] px-4 sm:px-6">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[#EAE4DC] text-[#8C827A] uppercase text-[10px] sm:text-[11px] tracking-wider">
+                    <th className="py-3.5 pr-4 font-bold">Standard</th>
+                    <th className="py-3.5 px-4 font-bold text-[#B84A1C]">Bread &amp; Bite Direct</th>
+                    <th className="py-3.5 pl-4 font-bold">Typical App Tubs</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EAE4DC] text-[#574F4A]">
+                  <tr>
+                    <td className="py-3.5 pr-4 font-semibold text-[#181411]">Gravy Weight</td>
+                    <td className="py-3.5 px-4 font-semibold text-[#181411]">Weighed 500g (feeds 2 adults)</td>
+                    <td className="py-3.5 pl-4">200g–250g small containers</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3.5 pr-4 font-semibold text-[#181411]">Packaging &amp; App Fees</td>
+                    <td className="py-3.5 px-4 font-semibold text-[#181411]">₹0 Packaging · ₹0 Platform Fee</td>
+                    <td className="py-3.5 pl-4">₹25–₹60 added at checkout</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3.5 pr-4 font-semibold text-[#181411]">Kitchen &amp; Freshness</td>
+                    <td className="py-3.5 px-4 font-semibold text-[#181411]">100% Halal fresh chicken · Separate veg cookware</td>
+                    <td className="py-3.5 pl-4">Often frozen or pre-cooked bases</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -673,10 +687,11 @@ const Home = () => {
               href={whatsappLink}
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
               className="btn-primary py-3.5 px-8 text-xs uppercase tracking-wider font-bold shadow-tactile-md justify-center"
             >
               <FaWhatsapp size={16} />
-              <span>Order on WhatsApp</span>
+              <span>{isKitchenOpen ? 'Order on WhatsApp' : `Pre-Order (${reopenTimeStr || 'Next Slot'})`}</span>
             </a>
             <NavLink
               to="/menu/"
@@ -693,6 +708,7 @@ const Home = () => {
               href={ORDER_LINKS.swiggy}
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.SWIGGY_CLICK)}
               className="font-bold text-[#FC8019] hover:underline flex items-center gap-1"
             >
               <SiSwiggy /> Swiggy
@@ -702,6 +718,7 @@ const Home = () => {
               href={ORDER_LINKS.zomato}
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.ZOMATO_CLICK)}
               className="font-bold text-[#E23744] hover:underline flex items-center gap-1"
             >
               <SiZomato /> Zomato
@@ -710,6 +727,10 @@ const Home = () => {
 
           <p className="text-[11px] text-[#8C827A] mt-6">
             Daily slots: 11:15 AM – 3:30 PM &amp; 7:00 PM – 10:15 PM · Free delivery starting ₹299+ across Navi Mumbai ·{' '}
+            <Link to="/office-lunch-navi-mumbai/" className="text-[#B84A1C] font-semibold hover:underline">
+              Office Lunch Delivery
+            </Link>
+            {' '}·{' '}
             <Link to="/party-orders/" className="text-[#B84A1C] font-semibold hover:underline">
               Party &amp; Bulk Orders
             </Link>

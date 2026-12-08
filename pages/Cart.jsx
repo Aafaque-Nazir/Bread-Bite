@@ -15,6 +15,7 @@ import {
   savePreferredCity
 } from '../data/deliveryCities';
 import { PARTY_RULES } from '../data/seoConfig';
+import { EVENTS, trackEvent } from '../src/utils/analytics';
 
 const QUICK_ADDONS = [
   {
@@ -42,7 +43,7 @@ const QUICK_ADDONS = [
     category: "Dessert",
     type: "Veg",
     portion: "1 pc",
-    image: "/images/choco-lava-cake.jpg"
+    image: "/images/choco-lava-cake.webp"
   }
 ];
 
@@ -235,6 +236,7 @@ const Cart = () => {
     }
 
     // Open WhatsApp safely
+    trackEvent(EVENTS.CHECKOUT_WHATSAPP);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
     // Clear active cart & navigate
@@ -760,13 +762,13 @@ const Cart = () => {
 
               <div className="bg-[#FAF7F2] border border-[#EAE4DC] rounded-xl p-3.5 mb-4 text-xs space-y-1.5 text-[#574F4A]">
                 <p className="font-semibold text-[#181411]">
-                  Aapka order next operational slot me cook hoga:
+                  Your order will be freshly cooked in the next kitchen slot:
                 </p>
                 <p className="flex items-center gap-2 text-[#B84A1C] font-bold text-sm">
                   <span>Next Slot: {reopenTimeStr || '7:00 PM'}</span>
                 </p>
                 <p className="text-[11px] text-[#8C827A] leading-relaxed pt-1 border-t border-[#EAE4DC]">
-                  Hum daily 2 slots me freshly cook karte hain:<br />
+                  Daily freshly cooked operational slots:<br />
                   • Lunch: 11:15 AM – 3:30 PM<br />
                   • Dinner: 7:00 PM – 10:15 PM
                 </p>

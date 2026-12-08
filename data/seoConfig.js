@@ -8,12 +8,12 @@
 
 import menuItems from './MenuItems.js';
 import { LOCATIONS } from './locations.js';
-import { FAQS } from './faqs.js';
+import { FAQS, MENU_FAQS, ABOUT_FAQS, OFFICE_LUNCH_FAQS } from './faqs.js';
 
 export const SITE_URL = 'https://breadandbite.in';
 export const SITE_NAME = 'Bread & Bite';
 export const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
-export const LASTMOD_DATE = '2026-12-07';
+export const LASTMOD_DATE = '2026-12-08';
 
 export const DEFAULT_GEO = {
   region: 'IN-MH',
@@ -155,47 +155,84 @@ export const PARTY_FAQS = [
   }
 ];
 
+export const OFFICE_LUNCH_TIERS = (() => {
+  const keemaPavMeal = menuItems.find((m) => m.slug === 'keema-pav-meal')?.price || 219;
+  const kormaRotiMeal = menuItems.find((m) => m.slug === 'chicken-korma-roti-meal')?.price || 249;
+  const burgerCombo = menuItems.find((m) => m.slug === 'burger-fries-combo')?.price || 229;
+
+  return [
+    {
+      title: 'Solo Desk Lunch',
+      audience: '1 Person · Quick & Filling',
+      price: `₹${burgerCombo} – ₹${kormaRotiMeal}`,
+      details: `Crispy Chicken Burger + 200g Fries Combo (₹${burgerCombo}) or Chicken Korma & 2 Tandoori Roti Meal (₹${kormaRotiMeal}) packed hot for single-person desk lunches.`
+    },
+    {
+      title: '2-Colleague Share Meal',
+      audience: '2 Adults · ~₹110–₹125 / Person',
+      price: `₹${keemaPavMeal} – ₹${kormaRotiMeal}`,
+      details: `One full 500g Keema Pav Meal (₹${keemaPavMeal}) or 500g Chicken Korma & Roti Meal (₹${kormaRotiMeal}) comfortably feeds two colleagues without watery gravy.`
+    },
+    {
+      title: 'Office Team Lunch (8–30 Staff)',
+      audience: '5–15 Portions · 3 hrs Notice',
+      price: `From ₹${(keemaPavMeal * 5).toLocaleString('en-IN')}`,
+      details: `Bulk 500g Chicken Keema (Kheema) & Korma tubs with fresh Ladi Pavs and Tandoori Rotis. Zero packaging fees and free delivery across Belapur, Kharghar & Taloja MIDC.`
+    }
+  ];
+})();
+
 export const STATIC_ROUTES_META = {
   '/': {
-    title: 'Bread & Bite | Chicken Keema, Korma Delivery Navi Mumbai',
-    description: 'Order fresh 500g Chicken Keema, Chicken Korma, hot Tandoori Roti, soft Pav & Choco Lava Cake. Delivered hot across Taloja, Kharghar & Panvel.',
-    keywords: 'bread and bite, bread and bite taloja, chicken keema 500g, keema pav taloja, chicken korma kharghar, cloud kitchen taloja phase 1, food delivery navi mumbai, tandoori roti delivery panvel, halal chicken gravy kamothe',
+    title: 'Bread & Bite | 500g Chicken Keema & Korma Navi Mumbai',
+    description: 'Order fresh 500g Chicken Keema (Kheema) ₹199, Chicken Korma ₹199, hot Tandoori Roti & Ladi Pav. Zero pack fee, hot delivery in Taloja, Kharghar & Panvel.',
+    keywords: 'bread and bite, bread and bite taloja, chicken keema 500g, chicken kheema navi mumbai, keema pav taloja, kheema pav kharghar, chicken korma kharghar, cloud kitchen taloja phase 1, food delivery navi mumbai, tandoori roti delivery panvel, halal chicken gravy kamothe',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     geo: DEFAULT_GEO,
     faqs: FAQS
   },
   '/menu/': {
-    title: 'Menu & Online Order | Bread & Bite Navi Mumbai',
-    description: 'Browse our full menu: 500g Chicken Keema, Korma, Tandoori Roti, Ladi Pav, Crispy Chicken Burger, Fries & Choco Lava Cake across Navi Mumbai.',
-    keywords: 'bread and bite menu, chicken keema taloja, choco lava cake navi mumbai, chicken korma kharghar, keema pav navi mumbai, tandoori roti delivery, chicken burger taloja phase 1, cloud kitchen menu navi mumbai',
+    title: 'Menu & Prices: 500g Keema ₹199, Korma | Bread & Bite',
+    description: 'Full menu & direct prices: 500g Chicken Keema (Kheema) ₹199, Korma ₹199, Tandoori Roti ₹30, Ladi Pav ₹30, Burgers & Lava Cake. Zero packaging fee.',
+    keywords: 'bread and bite menu, chicken keema taloja, chicken kheema price, chicken korma price, choco lava cake navi mumbai, keema pav navi mumbai, ladi pav online, tandoori roti delivery, cloud kitchen menu navi mumbai',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-    geo: DEFAULT_GEO
+    geo: DEFAULT_GEO,
+    faqs: MENU_FAQS
   },
   '/party-orders/': {
-    title: 'Party Orders & Bulk Food Delivery Navi Mumbai | Bread & Bite',
-    description: 'Order bulk 500g Chicken Keema, Chicken Korma platters, Keema Pav boxes & office lunches across Taloja, Kharghar, Panvel & CBD Belapur.',
-    keywords: 'party food order navi mumbai, bulk chicken keema kharghar, office lunch delivery cbd belapur, house party catering taloja, bulk keema pav panvel, corporate lunch boxes navi mumbai',
+    title: 'Party & Bulk Food Orders Navi Mumbai | From ₹1,095',
+    description: 'Order bulk 500g Chicken Keema (Kheema) platters, Chicken Korma & house party boxes across Taloja, Kharghar, Panvel & CBD Belapur. Free delivery ₹699+.',
+    keywords: 'party food order navi mumbai, house party catering taloja, bulk chicken keema kharghar, bulk kheema pav panvel, office lunch delivery cbd belapur, corporate lunch boxes navi mumbai',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     geo: DEFAULT_GEO,
     faqs: PARTY_FAQS
   },
-  '/about/': {
-    title: 'About Bread & Bite | Cloud Kitchen in Taloja, Navi Mumbai',
-    description: 'Learn about Bread & Bite cloud kitchen in Taloja Phase 1. Honest 500g Halal chicken portions, homestyle recipes, and fast local delivery.',
-    keywords: 'about bread and bite, cloud kitchen taloja, halal chicken navi mumbai, 500g chicken keema taloja, homestyle non veg food kharghar',
+  '/office-lunch-navi-mumbai/': {
+    title: 'Office Lunch Delivery Navi Mumbai | Bread & Bite',
+    description: 'Hot homestyle office lunches in CBD Belapur, Kharghar & Taloja MIDC. 500g Halal Chicken Keema, Korma, Tandoori Roti & team platters with zero pack fees.',
+    keywords: 'office lunch delivery cbd belapur, office lunch kharghar, taloja midc lunch delivery, corporate team lunch navi mumbai, non veg meal box belapur, daily office lunch taloja',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-    geo: DEFAULT_GEO
+    geo: DEFAULT_GEO,
+    faqs: OFFICE_LUNCH_FAQS
+  },
+  '/about/': {
+    title: 'About Bread & Bite | Halal Cloud Kitchen Taloja',
+    description: 'Inside Bread & Bite in Sector 11, Taloja Phase 1: weighed 500g 100% Halal chicken gravies, separate veg cookware, and direct doorstep delivery.',
+    keywords: 'about bread and bite, halal cloud kitchen taloja, halal food navi mumbai, 500g chicken keema taloja, homestyle non veg food kharghar',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    geo: DEFAULT_GEO,
+    faqs: ABOUT_FAQS
   },
   '/reviews/': {
-    title: 'Customer Reviews & Google Ratings | Bread & Bite Navi Mumbai',
-    description: 'Read live customer reviews synced from our Google Business Profile in Taloja, Navi Mumbai, and rate your meal on Google.',
+    title: 'Customer Reviews & Ratings | Bread & Bite Navi Mumbai',
+    description: 'Read live customer reviews synced from our Google Business Profile in Taloja, Navi Mumbai, and share your feedback on our 500g Keema & Korma.',
     keywords: 'bread and bite reviews, taloja cloud kitchen reviews, chicken keema reviews kharghar, navi mumbai food delivery feedback',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     geo: DEFAULT_GEO
   },
   '/contact/': {
-    title: 'Contact & WhatsApp Orders | Bread & Bite Navi Mumbai',
-    description: 'Order on WhatsApp at +91 93256 29256 or find Bread & Bite in Sector 11, Taloja Phase 1. Fast delivery across Kharghar, Panvel & Belapur.',
+    title: 'Order on WhatsApp +91 93256 29256 | Bread & Bite',
+    description: 'Direct WhatsApp food orders (+91 93256 29256) from Shop 12, Sector 11, Taloja Phase 1. Open daily 11:15 AM–3:30 PM & 7:00 PM–10:15 PM IST.',
     keywords: 'bread and bite contact, food delivery taloja phase 1, whatsapp food order navi mumbai, restaurant contact kharghar, cloud kitchen address taloja',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     geo: DEFAULT_GEO,
@@ -270,6 +307,7 @@ function buildMenuSectionsSchema() {
       description: item.description,
       url: `${SITE_URL}/menu/${item.slug}/`,
       image: `${SITE_URL}${item.image.split('?')[0]}`,
+      suitableForDiet: item.type === 'Veg' ? 'https://schema.org/VegetarianDiet' : 'https://schema.org/HalalDiet',
       offers: {
         '@type': 'Offer',
         price: String(item.price),
@@ -293,22 +331,25 @@ export function buildRestaurantSchema(pageImage = DEFAULT_IMAGE) {
     '@id': `${SITE_URL}/#restaurant`,
     name: 'Bread & Bite',
     alternateName: ['Bread & Bite Cloud Kitchen', 'Bread and Bite Taloja', 'Bread and Bite Navi Mumbai'],
+    description: 'Homestyle cloud kitchen in Sector 11, Taloja Phase 1, Navi Mumbai serving weighed 500g 100% Halal Chicken Keema (Kheema), Chicken Korma, Tandoori Roti, Ladi Pav, burgers & desserts.',
+    slogan: 'Full 500g homestyle Halal chicken portions delivered hot across Navi Mumbai',
     image: [
       `${SITE_URL}/images/chicken-keema.webp`,
       `${SITE_URL}/images/chicken-korma.webp`,
-      `${SITE_URL}/images/keema-pav-meal.jpg`,
-      `${SITE_URL}/images/crispy-chicken-burger.jpg`,
-      `${SITE_URL}/images/choco-lava-cake.jpg`,
+      `${SITE_URL}/images/keema-pav-meal.webp`,
+      `${SITE_URL}/images/crispy-chicken-burger.webp`,
+      `${SITE_URL}/images/choco-lava-cake.webp`,
       pageImage
     ],
     logo: `${SITE_URL}/Logo.png`,
     url: `${SITE_URL}/`,
     telephone: '+919325629256',
-    priceRange: '₹₹',
+    email: 'breadandbite777@gmail.com',
+    priceRange: '₹',
     currenciesAccepted: 'INR',
     paymentAccepted: 'Cash, UPI, PhonePe, Google Pay, Paytm',
     servesCuisine: ['Mughlai', 'North Indian', 'Fast Food', 'Burgers', 'Desserts'],
-    acceptsReservations: 'False',
+    acceptsReservations: false,
     sameAs: [
       'https://share.google/ox3zcbvcndYA6nPKP',
       'https://www.instagram.com/bread_and_bite/',
@@ -349,6 +390,15 @@ export function buildRestaurantSchema(pageImage = DEFAULT_IMAGE) {
         name: loc.fullName || loc.name,
         postalCode: loc.pinCode
       })),
+      {
+        '@type': 'GeoCircle',
+        geoMidpoint: {
+          '@type': 'GeoCoordinates',
+          latitude: 19.0647,
+          longitude: 73.1209
+        },
+        geoRadius: '15000'
+      },
       { '@type': 'City', name: 'Navi Mumbai' }
     ],
     hasMenu: {
@@ -454,10 +504,11 @@ export function buildSchemaGraph({
       itemListElement: [
         { '@type': 'SiteNavigationElement', position: 1, name: 'Kitchen Menu', url: `${SITE_URL}/menu/` },
         { '@type': 'SiteNavigationElement', position: 2, name: 'Party & Bulk Orders', url: `${SITE_URL}/party-orders/` },
-        { '@type': 'SiteNavigationElement', position: 3, name: 'About Our Kitchen', url: `${SITE_URL}/about/` },
-        { '@type': 'SiteNavigationElement', position: 4, name: 'Contact & Orders', url: `${SITE_URL}/contact/` },
-        { '@type': 'SiteNavigationElement', position: 5, name: 'Food Delivery in Taloja', url: `${SITE_URL}/taloja/` },
-        { '@type': 'SiteNavigationElement', position: 6, name: 'Food Delivery in Kharghar', url: `${SITE_URL}/kharghar/` }
+        { '@type': 'SiteNavigationElement', position: 3, name: 'Office Lunch Delivery', url: `${SITE_URL}/office-lunch-navi-mumbai/` },
+        { '@type': 'SiteNavigationElement', position: 4, name: 'About Our Kitchen', url: `${SITE_URL}/about/` },
+        { '@type': 'SiteNavigationElement', position: 5, name: 'Contact & Orders', url: `${SITE_URL}/contact/` },
+        { '@type': 'SiteNavigationElement', position: 6, name: 'Food Delivery in Taloja', url: `${SITE_URL}/taloja/` },
+        { '@type': 'SiteNavigationElement', position: 7, name: 'Food Delivery in Kharghar', url: `${SITE_URL}/kharghar/` }
       ]
     });
   }
@@ -481,7 +532,7 @@ export function buildSchemaGraph({
   // Single-dish Product schema (only on dedicated /menu/<slug>/ pages)
   if (product) {
     const cleanImg = product.image.split('?')[0];
-    graph.push({
+    const productNode = {
       '@type': 'Product',
       '@id': `${canonicalUrl}#product`,
       name: product.shortName || product.name,
@@ -490,6 +541,15 @@ export function buildSchemaGraph({
       description: product.longDescription || product.description,
       category: product.category,
       brand: { '@type': 'Brand', name: SITE_NAME },
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Portion', value: product.portion || 'Standard' },
+        { '@type': 'PropertyValue', name: 'Serves', value: product.serves || '1-2 People' },
+        {
+          '@type': 'PropertyValue',
+          name: 'Dietary Standard',
+          value: product.type === 'Veg' ? 'Vegetarian (Separate Cookware)' : '100% Halal Fresh Chicken'
+        }
+      ],
       offers: {
         '@type': 'Offer',
         price: String(product.price),
@@ -497,9 +557,52 @@ export function buildSchemaGraph({
         priceValidUntil: '2027-12-31',
         availability: 'https://schema.org/InStock',
         url: canonicalUrl,
-        seller: { '@id': `${SITE_URL}/#restaurant` }
+        seller: { '@id': `${SITE_URL}/#restaurant` },
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: {
+            '@type': 'MonetaryAmount',
+            value: '39',
+            currency: 'INR'
+          },
+          shippingDestination: {
+            '@type': 'DefinedRegion',
+            addressCountry: 'IN',
+            addressRegion: 'MH'
+          },
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: {
+              '@type': 'QuantitativeValue',
+              minValue: 0,
+              maxValue: 0,
+              unitCode: 'DAY'
+            },
+            transitTime: {
+              '@type': 'QuantitativeValue',
+              minValue: 0,
+              maxValue: 0,
+              unitCode: 'DAY'
+            }
+          }
+        },
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'IN',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted'
+        }
       }
-    });
+    };
+
+    if (product.weightGrams) {
+      productNode.weight = {
+        '@type': 'QuantitativeValue',
+        value: product.weightGrams,
+        unitCode: 'GRM'
+      };
+    }
+
+    graph.push(productNode);
   }
 
   // Breadcrumbs on all non-home pages
@@ -568,8 +671,13 @@ export function buildSchemaGraph({
 
 export function getDishMeta(item) {
   const cleanImg = item.image.split('?')[0];
-  const shortTitle = `${item.shortName || item.name} ₹${item.price} | Bread & Bite`;
   const dishLabel = item.shortName || item.name;
+  const brandSuffix = `₹${item.price} | Bread & Bite`;
+  const maxLabelLen = 60 - brandSuffix.length - 1;
+  const safeLabel = dishLabel.length <= maxLabelLen
+    ? dishLabel
+    : dishLabel.slice(0, maxLabelLen - 1).replace(/\s+\S*$/, '');
+  const shortTitle = `${safeLabel} ${brandSuffix}`;
   const fullCandidate = `Order ${dishLabel} (₹${item.price}) in Navi Mumbai. ${item.description}`;
   const compactCandidate = `Order ${dishLabel} at ₹${item.price} fresh from Bread & Bite. Delivered hot across Taloja, Kharghar, Panvel & Navi Mumbai.`;
   const rawDesc = fullCandidate.length <= 155

@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { safeParseJSON, sanitizeCartItem } from '../utils/security';
+import { EVENTS, trackEvent } from '../utils/analytics';
 
 const CartContext = createContext();
 
@@ -55,6 +56,7 @@ export const CartProvider = ({ children }) => {
             }
             return [...prevCart, { ...item, quantity: 1 }];
         });
+        trackEvent(EVENTS.ADD_TO_CART);
         toast.success(`${item.name} added to cart!`);
     };
 

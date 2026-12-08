@@ -32,6 +32,7 @@ http://breadandbite.in/*              https://breadandbite.in/:splat  301!
 /menu/burger-fries-combo              /menu/burger-fries-combo/              301
 /menu/choco-lava-cake                 /menu/choco-lava-cake/                 301
 /party-orders                         /party-orders/                         301
+/office-lunch-navi-mumbai             /office-lunch-navi-mumbai/             301
 /about                                /about/                                301
 /reviews                              /reviews/                              301
 /contact                              /contact/                              301
@@ -46,5 +47,5 @@ http://breadandbite.in/*              https://breadandbite.in/:splat  301!
 /privacy                              /privacy/                              301
 /terms                                /terms/                                301
 
-# 5. SPA Client-Side Routing Fallback
-/*                                    /index.html                            200
+# 5. Real HTTP 404 Fallback (serves prerendered 404.html + React NotFound; avoids Soft 404s)
+/*                                    /404.html                              404

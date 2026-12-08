@@ -24,13 +24,13 @@ export const LOCATIONS = [
     mapEmbedQuery: 'Kharghar+Navi+Mumbai+Maharashtra+410210',
 
     // SEO Meta
-    title: 'Food Delivery in Kharghar | Bread & Bite Navi Mumbai',
-    description: 'Order fresh 500g Chicken Keema, Korma, Tandoori Roti & Pav delivered hot to Kharghar Sectors 1-35. Fast 20-30 min delivery by Bread & Bite.',
-    keywords: 'food delivery kharghar, chicken keema kharghar, order food online kharghar, cloud kitchen kharghar, keema pav kharghar, chicken korma delivery kharghar, navi mumbai food delivery, halal food kharghar, best chicken gravy kharghar, home delivery food kharghar navi mumbai',
+    title: 'Kharghar Food Delivery | 500g Chicken Keema & Korma',
+    description: 'Hot 500g Chicken Keema (Kheema) ₹199, Korma, Tandoori Roti & Pav delivered across Kharghar Sectors 1-36 in 20-30 min. Free delivery ₹399+.',
+    keywords: 'food delivery kharghar, chicken keema kharghar, chicken kheema kharghar, kheema pav kharghar, order food online kharghar, cloud kitchen kharghar, chicken korma delivery kharghar, upper kharghar food delivery, halal food kharghar, home delivery food kharghar navi mumbai',
 
     // Hero Content
     heroTagline: 'Hot, Homestyle Meals Delivered to Your Sector',
-    heroSubtitle: 'Fresh 500g Chicken Keema, rich Chicken Korma, and clay-oven Tandoori Rotis delivered hot to all 35 sectors of Kharghar in 20 to 30 minutes.',
+    heroSubtitle: 'Fresh 500g Chicken Keema (Kheema), rich Chicken Korma, and clay-oven Tandoori Rotis delivered hot across Kharghar Sectors 1–36 including Upper Kharghar in 20 to 30 minutes.',
 
     pricing: {
       minOrder: 249,
@@ -69,11 +69,13 @@ export const LOCATIONS = [
       'DY Patil Stadium & Sports Academy',
       'Oves Kharghar',
       'NRI Complex',
+      'Upper Kharghar (Sectors 34–36)',
+      'Swapnapurti & Valley Shilp',
       'Kharghar Hills & Golf Course',
       'Pandavkada Falls Road',
     ],
 
-    coverageDetail: 'All Sectors 1 to 35, including areas near Kharghar Railway Station, Central Park, Hiranandani Heritage, Oves, NRI Complex, and DY Patil Stadium.',
+    coverageDetail: 'All Kharghar Sectors 1 to 36, including Upper Kharghar (Swapnapurti, Valley Shilp), areas near Kharghar Railway Station, Central Park, Hiranandani Heritage, Oves, NRI Complex, and DY Patil Stadium.',
 
     // FAQs unique to this location
     faqs: [
@@ -83,7 +85,7 @@ export const LOCATIONS = [
       },
       {
         question: 'Which sectors in Kharghar do you deliver to?',
-        answer: 'We deliver to all 35 sectors of Kharghar — from Sector 1 near the railway station to Sector 35 near the hills, including Central Park, Hiranandani, and DY Patil Stadium.',
+        answer: 'We deliver to all sectors of Kharghar (Sectors 1 to 36) — from Sector 1 near the railway station to Upper Kharghar Sectors 34–36 (Swapnapurti, Valley Shilp), including Central Park, Hiranandani, and DY Patil Stadium.',
       },
       {
         question: 'What is the minimum order for free delivery to Kharghar?',
@@ -109,9 +111,9 @@ export const LOCATIONS = [
     deliveryTime: '25–35',
     mapEmbedQuery: 'Panvel+Navi+Mumbai+Maharashtra+410206',
 
-    title: 'Food Delivery in Panvel | Bread & Bite Navi Mumbai',
-    description: 'Order 500g Chicken Keema, Korma & hot Tandoori Roti delivered to Old Panvel, New Panvel & Khandeshwar. 25-35 min delivery by Bread & Bite.',
-    keywords: 'food delivery panvel, chicken keema panvel, order food online panvel, cloud kitchen panvel, keema pav new panvel, chicken korma delivery panvel, navi mumbai food delivery, halal food panvel, best non veg delivery panvel',
+    title: 'Panvel Food Delivery | 500g Chicken Keema & Roti',
+    description: 'Order 500g Chicken Keema (Kheema) ₹199, Korma & Tandoori Roti in Old Panvel, New Panvel, Khanda Colony & Karanjade. 25-35 min delivery.',
+    keywords: 'food delivery panvel, chicken keema panvel, chicken kheema panvel, keema pav new panvel, chicken korma delivery panvel, cloud kitchen panvel, khanda colony food delivery, karanjade food delivery, halal food panvel, non veg delivery panvel',
 
     heroTagline: 'Homestyle Chicken Gravies, Delivered Fresh to Panvel',
     heroSubtitle: 'Hearty 500g portions of Chicken Keema, rich Chicken Korma, and freshly baked Tandoori Rotis delivered hot to Old & New Panvel in 25 to 35 minutes.',
@@ -152,10 +154,11 @@ export const LOCATIONS = [
       'Panvel Municipal Market',
       'Balaji Temple Road',
       'D-Mart New Panvel',
+      'Khanda Colony & Karanjade',
       'Sion-Panvel Highway',
     ],
 
-    coverageDetail: 'Old Panvel (station area, market, residential lanes), New Panvel (all sectors, Orion Mall, D-Mart Road), and Khandeshwar area.',
+    coverageDetail: 'Old Panvel (station area, market, residential lanes), New Panvel East & West (all sectors, Orion Mall, D-Mart Road), Khanda Colony, Karanjade, and Khandeshwar area.',
 
     faqs: [
       {
@@ -190,9 +193,9 @@ export const LOCATIONS = [
     deliveryTime: '20–30',
     mapEmbedQuery: 'Kamothe+Navi+Mumbai+Maharashtra+410209',
 
-    title: 'Food Delivery in Kamothe | Bread & Bite Navi Mumbai',
-    description: 'Order 500g Chicken Keema, Korma & Tandoori Roti delivered fresh to Kamothe sectors. Fast 20-30 min home delivery by Bread & Bite cloud kitchen.',
-    keywords: 'food delivery kamothe, chicken keema kamothe, order food online kamothe, cloud kitchen kamothe, keema pav kamothe, chicken korma delivery kamothe, halal food kamothe navi mumbai, non veg delivery kamothe',
+    title: 'Kamothe Food Delivery | 500g Chicken Keema & Korma',
+    description: 'Order 500g Chicken Keema (Kheema) ₹199, Korma & Tandoori Roti across Kamothe Sectors 1-36 in 20-30 min. Free delivery ₹399+. Order direct.',
+    keywords: 'food delivery kamothe, chicken keema kamothe, chicken kheema kamothe, keema pav kamothe, chicken korma delivery kamothe, cloud kitchen kamothe, mansarovar food delivery, halal food kamothe navi mumbai, non veg delivery kamothe',
 
     heroTagline: 'Fresh 500g Chicken Meals, Right at Your Door in Kamothe',
     heroSubtitle: 'Hearty 500g Chicken Keema, rich Chicken Korma, and hot-off-the-tandoor Rotis delivered to all Kamothe sectors in 20 to 30 minutes.',
@@ -232,10 +235,11 @@ export const LOCATIONS = [
       'D-Mart Kamothe',
       'Kamothe Circle',
       'Raghunath Nagar',
+      'MGM Hospital Kamothe',
       'Kamothe Gaon',
     ],
 
-    coverageDetail: 'All residential sectors in Kamothe, including areas near Mansarovar, Kamothe Railway Station, bus depot, D-Mart, and the Kamothe Circle.',
+    coverageDetail: 'All residential sectors in Kamothe (Sectors 1–36), including areas near Mansarovar, Kamothe Railway Station, MGM Hospital, bus depot, D-Mart, and the Kamothe Circle.',
 
     faqs: [
       {
@@ -266,12 +270,12 @@ export const LOCATIONS = [
     deliveryTime: '25–35',
     mapEmbedQuery: 'Kalamboli+Navi+Mumbai+Maharashtra+410218',
 
-    title: 'Food Delivery in Kalamboli | Bread & Bite Navi Mumbai',
-    description: 'Order 500g Chicken Keema, Korma & hot Tandoori Roti in Kalamboli. Fast 25-35m food delivery near Steel Market from Bread & Bite.',
-    keywords: 'food delivery kalamboli, chicken keema kalamboli, order food online kalamboli, cloud kitchen kalamboli, keema pav kalamboli, food delivery near kalamboli steel market, halal food kalamboli navi mumbai',
+    title: 'Kalamboli & Roadpali Delivery | Chicken Keema ₹199',
+    description: 'Hot 500g Chicken Keema (Kheema) ₹199, Korma & Tandoori Roti delivered across Kalamboli, Roadpali & Steel Market in 25-35 min. Free ₹399+.',
+    keywords: 'food delivery kalamboli, food delivery roadpali, chicken keema kalamboli, kheema pav roadpali, order food online kalamboli, cloud kitchen kalamboli, food delivery near kalamboli steel market, halal food kalamboli navi mumbai',
 
-    heroTagline: 'Filling Meals Delivered Fast to Kalamboli',
-    heroSubtitle: 'Hearty 500g chicken meals, hot Tandoori Rotis, and value combos delivered to your doorstep in Kalamboli in 25 to 35 minutes.',
+    heroTagline: 'Filling Meals Delivered Fast to Kalamboli & Roadpali',
+    heroSubtitle: 'Hearty 500g chicken meals, hot Tandoori Rotis, and value combos delivered hot to Kalamboli sectors, Roadpali, and Steel Market in 25 to 35 minutes.',
 
     pricing: {
       minOrder: 249,
@@ -302,6 +306,7 @@ export const LOCATIONS = [
     ],
 
     landmarks: [
+      'Roadpali Sectors 1–20',
       'Kalamboli Steel Market',
       'Kalamboli Furniture Market',
       'APMC Market Kalamboli',
@@ -311,7 +316,7 @@ export const LOCATIONS = [
       'Kalamboli Circle',
     ],
 
-    coverageDetail: 'All sectors in Kalamboli including Steel Market area, Furniture Market, APMC Market, Palaspe Phata, Railway Station area, and residential complexes.',
+    coverageDetail: 'All sectors in Kalamboli and Roadpali (Sectors 1–20) including Steel Market area, Furniture Market, APMC Market, Palaspe Phata, Railway Station area, and residential complexes.',
 
     faqs: [
       {
@@ -342,9 +347,9 @@ export const LOCATIONS = [
     deliveryTime: '10–20',
     mapEmbedQuery: 'Taloja+Phase+1+Navi+Mumbai+Maharashtra+410208',
 
-    title: 'Food Delivery in Taloja | Bread & Bite Cloud Kitchen',
-    description: 'Order 500g Chicken Keema, Korma & hot Tandoori Roti in Taloja Phase 1 & 2. Fresh cloud kitchen food delivery in 10-20m by Bread & Bite.',
-    keywords: 'food delivery taloja, chicken keema taloja, order food online taloja, cloud kitchen taloja phase 1, keema pav taloja, chicken korma taloja, food delivery taloja phase 2, halal food taloja navi mumbai, best cloud kitchen taloja',
+    title: 'Taloja Food Delivery (10–20m) | Keema & Korma ₹199',
+    description: 'Order 500g Chicken Keema (Kheema) ₹199, Korma & Tandoori Roti in Taloja Phase 1, Phase 2, Pendhar & MIDC. 10-20m delivery. Free above ₹299.',
+    keywords: 'food delivery taloja, chicken keema taloja, chicken kheema taloja, kheema pav taloja, order food online taloja, cloud kitchen taloja phase 1, food delivery taloja phase 2, pendhar taloja food delivery, halal food taloja navi mumbai, best cloud kitchen taloja',
 
     heroTagline: 'Our Kitchen Is Right Here. Your Food Arrives in Minutes.',
     heroSubtitle: 'Bread & Bite is based in Taloja Phase 1, Sector 11. Your food is cooked, packed, and delivered to your doorstep in just 10 to 20 minutes.',
@@ -379,15 +384,15 @@ export const LOCATIONS = [
 
     landmarks: [
       'Taloja Phase 1 (Sectors 1–24)',
-      'Taloja Phase 2',
+      'Taloja Phase 2 (Pendhar & Owe)',
       'Taloja MIDC Industrial Area',
-      'Taloja Railway Station (upcoming)',
+      'Ghot Camp & CIDCO Sectors',
       'Sector 11 Market Area',
       'Taloja Bypass Road',
       'Taloja Panchanand',
     ],
 
-    coverageDetail: 'Taloja Phase 1 (all Sectors 1-24), Taloja Phase 2, Taloja MIDC industrial area, and Taloja Panchanand. Fastest delivery — 10 to 20 minutes.',
+    coverageDetail: 'Taloja Phase 1 (all Sectors 1–24), Taloja Phase 2 (Pendhar, Owe, CIDCO housing), Taloja MIDC industrial area, Ghot Camp, and Taloja Panchanand. Fastest delivery — 10 to 20 minutes.',
 
     faqs: [
       {
@@ -418,9 +423,9 @@ export const LOCATIONS = [
     deliveryTime: '30–40',
     mapEmbedQuery: 'CBD+Belapur+Navi+Mumbai+Maharashtra+400614',
 
-    title: 'Food Delivery in CBD Belapur | Bread & Bite Navi Mumbai',
-    description: 'Order 500g Chicken Keema, Korma & Tandoori Roti delivered to CBD Belapur. Hot meals for offices & homes. 30-40 min delivery by Bread & Bite.',
-    keywords: 'food delivery cbd belapur, chicken keema cbd belapur, order food online belapur, lunch delivery belapur navi mumbai, keema pav belapur, chicken korma cbd belapur, cloud kitchen belapur, halal food belapur, office lunch delivery cbd belapur',
+    title: 'CBD Belapur Food & Office Lunch | 500g Keema ₹199',
+    description: 'Hot 500g Chicken Keema (Kheema), Korma & office lunches delivered to CBD Belapur Sectors 1-15, NMMC & Palm Beach Rd in 30-40m. Zero pack fee.',
+    keywords: 'food delivery cbd belapur, office lunch delivery cbd belapur, chicken keema cbd belapur, chicken kheema belapur, order food online belapur, lunch delivery belapur navi mumbai, keema pav belapur, chicken korma cbd belapur, halal food belapur',
 
     heroTagline: 'Hot Meals Delivered to Belapur\'s Offices & Homes',
     heroSubtitle: 'Generous 500g Chicken Keema, rich Chicken Korma, and freshly baked Tandoori Rotis delivered hot to Belapur in 30 to 40 minutes.',
@@ -460,11 +465,12 @@ export const LOCATIONS = [
       'Wonders Park',
       'CBD Belapur Bus Terminus',
       'Belapur Commercial Complex',
+      'Belapur Corporate Park',
       'DY Patil Knowledge City',
       'Utsav Chowk',
     ],
 
-    coverageDetail: 'CBD Belapur Sectors 1 to 15, Belapur Railway Station area, Palm Beach Road residences, NMMC HQ zone, Wonders Park area, and Utsav Chowk.',
+    coverageDetail: 'CBD Belapur Sectors 1 to 15, Belapur Railway Station area, Belapur Corporate Park, Palm Beach Road residences, NMMC HQ zone, Wonders Park area, and Utsav Chowk.',
 
     faqs: [
       {

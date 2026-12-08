@@ -15,6 +15,7 @@ const About = lazy(() => import('../pages/About'));
 const Menu = lazy(() => import('../pages/Menu'));
 const DishPage = lazy(() => import('../pages/DishPage'));
 const PartyOrders = lazy(() => import('../pages/PartyOrders'));
+const OfficeLunch = lazy(() => import('../pages/OfficeLunch'));
 const Contact = lazy(() => import('../pages/Contact'));
 const Privacy = lazy(() => import('../pages/Privacy'));
 const Terms = lazy(() => import('../pages/Terms'));
@@ -54,6 +55,8 @@ function App() {
               <Route path="/menu/:slug/" element={<DishPage />} />
               <Route path="/party-orders" element={<PartyOrders />} />
               <Route path="/party-orders/" element={<PartyOrders />} />
+              <Route path="/office-lunch-navi-mumbai" element={<OfficeLunch />} />
+              <Route path="/office-lunch-navi-mumbai/" element={<OfficeLunch />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/cart/" element={<Cart />} />
               <Route path="/reviews" element={<Reviews />} />

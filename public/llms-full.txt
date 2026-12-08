@@ -1,0 +1,91 @@
+# Bread & Bite Cloud Kitchen — Complete Reference (`llms-full.txt`)
+
+> Bread & Bite is an independent cloud kitchen at Shop 12, Ground Floor, Sector 11, Taloja Phase 1, Navi Mumbai 410208, India (`https://breadandbite.in/`). It cooks fresh, weighed 500-gram portions of 100% Halal homestyle Chicken Keema (also spelled Chicken Kheema), Chicken Korma, clay-oven Tandoori Rotis, soft Mumbai Ladi Pavs, crispy chicken burgers, snacks, and warm Choco Lava Cake for doorstep delivery and walk-in takeaway across Navi Mumbai.
+
+---
+
+## 1. Verified Business Facts (NAP & Operations)
+
+- **Legal / Brand Name:** Bread & Bite (Bread & Bite Cloud Kitchen)
+- **Address:** Shop 12, Ground Floor, Sector 11, Taloja Phase 1, Navi Mumbai, Maharashtra 410208, India
+- **Geo Coordinates:** `19.0647° N, 73.1209° E` (15 km delivery radius across Navi Mumbai)
+- **Direct Phone & WhatsApp Hotline:** `+91 93256 29256` (`https://wa.me/919325629256`)
+- **Email:** `breadandbite777@gmail.com`
+- **Operating Schedule (Daily, Monday–Sunday):**
+  - **Lunch Slot:** `11:15 AM – 3:30 PM IST`
+  - **Dinner Slot:** `7:00 PM – 10:15 PM IST`
+  - Advance pre-orders are accepted between slots for priority dispatch at the start of the next slot.
+- **Payment Methods:** Cash on Delivery (COD) and UPI QR on Delivery (Google Pay, PhonePe, Paytm, BHIM). No extra packaging fee (`₹0`).
+- **Dietary & Kitchen Standards:**
+  - **Chicken:** 100% Halal fresh chicken sourced daily; never frozen meat or pre-cooked stored gravies.
+  - **Vegetarian Items:** Tandoori Roti, Ladi Pav, French Fries, Plain Masala Maggi, and Choco Lava Cake are cooked using separate vegetarian cookware and fresh oil.
+  - **Packaging:** Sealed, spill-proof, microwave-safe food-grade containers; breads packed separately in insulated wraps.
+- **Official Profiles & Aggregators:**
+  - Website: `https://breadandbite.in/`
+  - Google Business Profile: `https://share.google/ox3zcbvcndYA6nPKP`
+  - Google Review Link: `https://g.page/r/CYl8AEfyqAGjEBM/review`
+  - Instagram: `https://www.instagram.com/bread_and_bite/`
+  - Swiggy: `https://www.swiggy.com/direct/brand/675246?source=swiggy-direct&subSource=generic`
+  - Zomato: `https://link.zomato.com/xqzv/rshare?id=10960061830563279`
+
+---
+
+## 2. Full Menu, Exact Portions & Direct Prices (INR)
+
+| Dish | Slug URL | Category | Diet | Portion | Serves | Prep | Price |
+|---|---|---|---|---|---|---|---|
+| Chicken Keema Boneless (Chicken Kheema) | `https://breadandbite.in/menu/chicken-keema-boneless-500g/` | Gravy | Halal Non-Veg | 500g | 2 Adults | 15–20 mins | ₹199 |
+| Chicken Korma | `https://breadandbite.in/menu/chicken-korma-500g/` | Gravy | Halal Non-Veg | 500g | 2 Adults | 15–20 mins | ₹199 |
+| Random Chicken Gravy (Homestyle Daily Special) | `https://breadandbite.in/menu/random-chicken-gravy-500g/` | Gravy | Halal Non-Veg | 500g | 2 Adults | 15–20 mins | ₹199 |
+| Clay-Oven Tandoori Roti | `https://breadandbite.in/menu/tandoori-roti/` | Roti | Veg | 1 pc | 1 Person | 5–10 mins | ₹30 |
+| Soft Bakery Ladi Pav (Laadi Pav) | `https://breadandbite.in/menu/ladi-pav-4-pieces/` | Roti | Veg | 4 pcs | 1–2 People | 5 mins | ₹30 |
+| Crispy French Fries | `https://breadandbite.in/menu/french-fries-200g/` | Snacks | Veg | 200g | 1–2 People | 10–12 mins | ₹99 |
+| Hot Plain Masala Maggi | `https://breadandbite.in/menu/plain-maggi/` | Snacks | Veg | 1 Bowl | 1 Person | 8–10 mins | ₹99 |
+| Crispy Chicken Burger | `https://breadandbite.in/menu/crispy-chicken-burger/` | Burgers | Halal Non-Veg | 1 Burger | 1 Person | 12–15 mins | ₹149 |
+| Keema Pav Meal (Kheema Pav Combo) | `https://breadandbite.in/menu/keema-pav-meal/` | Combos | Halal Non-Veg | 500g Keema + 4 Pav | 2 Adults | 15–20 mins | ₹219 (Save ₹10) |
+| Chicken Korma & Roti Meal | `https://breadandbite.in/menu/chicken-korma-roti-meal/` | Combos | Halal Non-Veg | 500g Korma + 2 Roti | 1–2 People | 15–20 mins | ₹249 (Save ₹10) |
+| Burger & Fries Combo | `https://breadandbite.in/menu/burger-fries-combo/` | Combos | Halal Non-Veg | 1 Burger + 200g Fries | 1 Person | 12–15 mins | ₹229 (Save ₹19) |
+| Warm Choco Lava Cake | `https://breadandbite.in/menu/choco-lava-cake/` | Dessert | Veg | 1 pc | 1 Person | 10–12 mins | ₹89 |
+
+---
+
+## 3. Navi Mumbai Delivery Coverage, Fees & Thresholds
+
+| Area / Locality | Page URL | PIN Code | Delivery Time | Min Order | Standard Delivery Fee | Free Delivery Threshold | Key Sectors & Landmarks Covered |
+|---|---|---|---|---|---|---|---|
+| Taloja Phase 1 & 2 | `https://breadandbite.in/taloja/` | 410208 | 10–20 mins | ₹199 | ₹39 | ₹299+ | Phase 1 (Sectors 1–24), Phase 2 (Pendhar, Owe), Taloja MIDC, Ghot Camp, Sector 11, Panchanand |
+| Kharghar | `https://breadandbite.in/kharghar/` | 410210 | 20–30 mins | ₹249 | ₹49 | ₹399+ | Sectors 1–36, Upper Kharghar (Swapnapurti, Valley Shilp), Railway Station, Central Park, Hiranandani, DY Patil, NRI Complex |
+| Kamothe | `https://breadandbite.in/kamothe/` | 410209 | 20–30 mins | ₹249 | ₹49 | ₹399+ | Sectors 1–36, Mansarovar, Kamothe Railway Station, MGM Hospital, D-Mart, Kamothe Circle |
+| Kalamboli & Roadpali | `https://breadandbite.in/kalamboli/` | 410218 | 25–35 mins | ₹249 | ₹49 | ₹399+ | Roadpali Sectors 1–20, Steel Market, Furniture Market, APMC Market, Palaspe Phata, Railway Station |
+| Panvel (Old & New) | `https://breadandbite.in/panvel/` | 410206 | 25–35 mins | ₹499 | ₹79 | ₹699+ | Old Panvel, New Panvel East & West, Khanda Colony, Karanjade, Khandeshwar, Orion Mall, Railway Station |
+| CBD Belapur | `https://breadandbite.in/cbd-belapur/` | 400614 | 30–40 mins | ₹499 | ₹79 | ₹699+ | Sectors 1–15, NMMC HQ, Belapur Corporate Park, Palm Beach Road, Station Commercial Complex, Wonders Park |
+
+---
+
+## 4. Direct Kitchen Ordering vs Aggregator Apps
+
+- **Portion Reality:** Standard delivery app gravy portions are typically 200g–250g. Bread & Bite weighs every Chicken Keema (Kheema) and Chicken Korma tub to a full 500g for ₹199, comfortably serving two adults.
+- **No Hidden Fees:** Ordering direct on `https://breadandbite.in/menu/` or WhatsApp (`+91 93256 29256`) avoids aggregator menu markups and charges ₹0 packaging fee.
+
+---
+
+## 5. Office Lunch & Party / Corporate Catering
+
+- **Office Lunch Delivery (`https://breadandbite.in/office-lunch-navi-mumbai/`):**
+  - Built for solo desk lunches (`₹229–₹249`), 2-colleague sharing (`₹219–₹249` for 500g meals, ~₹110–₹125 per person), and 5–15+ portion team lunches across CBD Belapur, Kharghar, and Taloja MIDC.
+  - Microwave-safe sealed containers let teams reheat at the desk if needed.
+- **Party & Bulk Orders (`https://breadandbite.in/party-orders/`):**
+  - Starts from **5 portions (2.5 kg gravy, 8–10 guests, from ₹1,095)** up to **100+ guests**.
+  - **Small House Gathering (8–10 Guests · 5 Portions):** From `₹1,095` (`5× Keema Pav Meals = 2.5 kg Keema + 20 Ladi Pavs`).
+  - **Office Team Lunch (15–20 Guests · 10 Portions):** From `₹2,190` (`10× Keema Pav Meals = 5 kg Keema + 40 Ladi Pavs`).
+  - **Celebration Feast (30–100+ Guests · 16+ Portions):** Custom bulk quote.
+  - **Advance Notice:** 3 hours for 5–15 portions; 24 hours for 16+ portions. Free doorstep delivery across all 6 Navi Mumbai areas.
+
+---
+
+## 6. Frequently Asked Questions (Direct Q&A)
+
+- **Is Chicken Keema the same as Chicken Kheema?** Yes. Both spellings refer to Bread & Bite's slow-cooked 500g boneless minced chicken dish (₹199).
+- **How many pav are in 1 Ladi Pav order?** Bread & Bite's Ladi Pav pack includes 4 soft fresh bakery pavs for ₹30 (a traditional Mumbai bakery ladi sheet holds 6 pavs). Ordering the Keema Pav Meal (₹219) bundles 500g Chicken Keema + 4 Ladi Pavs.
+- **Is walk-in takeaway available?** Yes, at Shop 12, Ground Floor, Sector 11, Taloja Phase 1, Navi Mumbai 410208 during Lunch (`11:15 AM – 3:30 PM`) and Dinner (`7:00 PM – 10:15 PM`).
+- **How do I check delivery cost for my sector?** Visit the dedicated city page (`/taloja/`, `/kharghar/`, `/kamothe/`, `/kalamboli/`, `/panvel/`, or `/cbd-belapur/`) or select your locality inside `/cart/`.

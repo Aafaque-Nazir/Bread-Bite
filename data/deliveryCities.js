@@ -17,7 +17,7 @@ export const DELIVERY_CITIES = {
     minOrder: 199,
     freeAbove: 299,
     fee: 39,
-    keywords: ['taloja phase 1', 'taloja phase 2', 'taloja phase', 'taloja midc', 'panchanand', 'taloja 1', 'taloja 2', 'taloja']
+    keywords: ['taloja phase 1', 'taloja phase 2', 'taloja phase', 'taloja midc', 'panchanand', 'pendhar', 'ghot camp', 'owe', 'taloja 1', 'taloja 2', 'taloja']
   },
   kharghar: {
     id: 'kharghar',
@@ -29,7 +29,7 @@ export const DELIVERY_CITIES = {
     minOrder: 249,
     freeAbove: 399,
     fee: 49,
-    keywords: ['hiranandani', 'central park', 'utsav chowk', 'dy patil', 'oves', 'kharghar']
+    keywords: ['hiranandani', 'central park', 'utsav chowk', 'dy patil', 'swapnapurti', 'valley shilp', 'upper kharghar', 'oves', 'kharghar']
   },
   kamothe: {
     id: 'kamothe',
@@ -65,7 +65,7 @@ export const DELIVERY_CITIES = {
     minOrder: 499,
     freeAbove: 699,
     fee: 79,
-    keywords: ['new panvel', 'old panvel', 'khanda colony', 'palaspe', 'orion mall', 'panvel']
+    keywords: ['new panvel', 'old panvel', 'khanda colony', 'karanjade', 'palaspe', 'orion mall', 'panvel']
   },
   belapur: {
     id: 'belapur',

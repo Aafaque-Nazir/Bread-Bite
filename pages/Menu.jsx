@@ -6,12 +6,14 @@ import menuItems, { CATEGORIES_DATA } from "../data/MenuItems";
 import { LOCATIONS } from "../data/locations";
 import { ORDER_LINKS } from "../data/orderLinks";
 import { STATIC_ROUTES_META } from "../data/seoConfig";
-import { FaPlus, FaMinus, FaTrash, FaSearch, FaTimes, FaMotorcycle } from "react-icons/fa";
+import { MENU_FAQS } from "../data/faqs";
+import { FaPlus, FaMinus, FaTrash, FaSearch, FaTimes, FaMotorcycle, FaChevronDown } from "react-icons/fa";
 import { SiSwiggy, SiZomato } from "react-icons/si";
 import ProductModal from '../src/components/ProductModal';
 import SEO from '../src/components/SEO';
 import ImageWithLoader from '../src/components/ImageWithLoader';
 import { useKitchenStatus } from '../src/hooks/useKitchenStatus';
+import { EVENTS, trackEvent } from '../src/utils/analytics';
 
 const MENU_META = STATIC_ROUTES_META['/menu/'];
 
@@ -35,6 +37,7 @@ const Menu = () => {
   const [dietaryFilter, setDietaryFilter] = useState("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedItem, setSelectedItem] = useState(null);
+  const [openFaq, setOpenFaq] = useState(0);
 
   // Sync category state when URL search param changes
   useEffect(() => {
@@ -84,6 +87,7 @@ const Menu = () => {
         description={MENU_META.description}
         url="/menu/"
         keywords={MENU_META.keywords}
+        faqs={MENU_FAQS}
       />
 
       <div className="max-w-7xl mx-auto">
@@ -129,6 +133,7 @@ const Menu = () => {
               href={ORDER_LINKS.swiggy}
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.SWIGGY_CLICK)}
               aria-label="Order on Swiggy"
               className="font-bold text-[#FC8019] hover:underline flex items-center gap-1"
             >
@@ -139,6 +144,7 @@ const Menu = () => {
               href={ORDER_LINKS.zomato}
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.ZOMATO_CLICK)}
               aria-label="Order on Zomato"
               className="font-bold text-[#E23744] hover:underline flex items-center gap-1"
             >
@@ -497,6 +503,45 @@ const Menu = () => {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+
+        {/* Menu & Ordering FAQs */}
+        <div className="mt-12 max-w-4xl mx-auto">
+          <div className="text-center mb-6">
+            <h2 className="text-2xl sm:text-3xl font-heading text-[#181411]">
+              Menu, Portions &amp; <span className="font-italic-accent text-[#B84A1C]">Ordering FAQs</span>
+            </h2>
+          </div>
+          <div className="space-y-3">
+            {MENU_FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={idx} className="bg-white border border-[#EAE4DC] rounded-2xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full px-5 py-4 flex items-center justify-between text-left gap-4 cursor-pointer"
+                  >
+                    <span className="text-sm sm:text-base font-bold font-heading text-[#181411]">
+                      {faq.question}
+                    </span>
+                    <FaChevronDown
+                      size={11}
+                      className={`text-[#8C827A] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#B84A1C]' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-[#574F4A] leading-relaxed border-t border-[#EAE4DC]/70">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

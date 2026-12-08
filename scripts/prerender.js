@@ -4,7 +4,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import menuItems from '../data/MenuItems.js';
 import { LOCATIONS } from '../data/locations.js';
-import { FAQS } from '../data/faqs.js';
+import { FAQS, MENU_FAQS, ABOUT_FAQS, OFFICE_LUNCH_FAQS } from '../data/faqs.js';
 import { ORDER_LINKS } from '../data/orderLinks.js';
 import {
   SITE_URL,
@@ -13,6 +13,7 @@ import {
   LASTMOD_DATE,
   PARTY_PACKAGES,
   PARTY_FAQS,
+  OFFICE_LUNCH_TIERS,
   STATIC_ROUTES_META,
   normalizeCanonicalUrl,
   clampTitle,
@@ -45,10 +46,10 @@ function escapeXml(str = '') {
 }
 
 function renderLayout({ h1, subtitle, bodyHtml, activePath }) {
-  return `<div style="font-family:'Outfit',sans-serif;color:#181411;background-color:#FAF7F2;min-height:100vh;display:flex;flex-direction:column;"><header style="border-bottom:1px solid #EAE4DC;background:#FAF7F2;position:sticky;top:0;z-index:10;"><div style="max-width:1200px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;"><a href="/" style="font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;font-weight:bold;color:#B84A1C;text-decoration:none;">Bread &amp; Bite</a><nav aria-label="Main Navigation"><ul style="display:flex;flex-wrap:wrap;gap:1.25rem;list-style:none;margin:0;padding:0;font-size:0.875rem;font-weight:600;"><li><a href="/" style="color:${activePath === '/' ? '#B84A1C' : '#181411'};text-decoration:none;">Home</a></li><li><a href="/menu/" style="color:${activePath.startsWith('/menu/') ? '#B84A1C' : '#181411'};text-decoration:none;">Menu</a></li><li><a href="/party-orders/" style="color:${activePath === '/party-orders/' ? '#B84A1C' : '#181411'};text-decoration:none;">Party Orders</a></li><li><a href="/about/" style="color:${activePath === '/about/' ? '#B84A1C' : '#181411'};text-decoration:none;">About</a></li><li><a href="/reviews/" style="color:${activePath === '/reviews/' ? '#B84A1C' : '#181411'};text-decoration:none;">Reviews</a></li><li><a href="/contact/" style="color:${activePath === '/contact/' ? '#B84A1C' : '#181411'};text-decoration:none;">Contact</a></li><li><a href="/taloja/" style="color:#B84A1C;text-decoration:none;">Locations</a></li></ul></nav></div></header><main style="flex:1;max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem;width:100%;box-sizing:border-box;"><div style="text-align:center;margin-bottom:2.5rem;"><h1 style="font-family:'DM Serif Display',Georgia,serif;font-size:2.25rem;font-weight:normal;color:#181411;margin:0 0 0.75rem;line-height:1.2;">${h1}</h1>${subtitle ? `<p style="font-size:0.95rem;color:#574F4A;max-width:680px;margin:0 auto;line-height:1.6;">${subtitle}</p>` : ''}</div>${bodyHtml}</main><footer style="border-top:1px solid #EAE4DC;background:#FAF7F2;padding:2.5rem 1.5rem;margin-top:auto;"><div style="max-width:1100px;margin:0 auto;text-align:center;font-size:0.85rem;color:#574F4A;"><p style="margin:0 0 0.75rem;"><strong>Bread &amp; Bite Cloud Kitchen</strong> &middot; Shop 12, Ground Floor, Sector 11, Taloja Phase 1, Navi Mumbai 410208</p><p style="margin:0 0 0.75rem;"><strong>Order Online:</strong> <a href="/menu/" style="color:#B84A1C;text-decoration:underline;font-weight:600;">Kitchen Menu</a> &middot; <a href="/party-orders/" style="color:#B84A1C;text-decoration:underline;font-weight:600;">Party &amp; Bulk Orders</a> &middot; <a href="${escapeAttr(ORDER_LINKS.googleProfile)}" target="_blank" rel="noopener noreferrer" style="color:#181411;text-decoration:underline;font-weight:600;">Google Business Profile</a> &middot; <a href="https://wa.me/919325629256" target="_blank" rel="nofollow noopener noreferrer" style="color:#181411;text-decoration:underline;font-weight:600;">WhatsApp Hotline (+91 93256 29256)</a></p><p style="margin:0 0 0.75rem;"><strong>Navi Mumbai Delivery Areas:</strong> <a href="/kharghar/" style="color:#B84A1C;text-decoration:underline;">Kharghar (20-30m)</a> &middot; <a href="/panvel/" style="color:#B84A1C;text-decoration:underline;">Panvel (25-35m)</a> &middot; <a href="/kamothe/" style="color:#B84A1C;text-decoration:underline;">Kamothe (20-30m)</a> &middot; <a href="/kalamboli/" style="color:#B84A1C;text-decoration:underline;">Kalamboli (25-35m)</a> &middot; <a href="/taloja/" style="color:#B84A1C;text-decoration:underline;">Taloja (10-20m)</a> &middot; <a href="/cbd-belapur/" style="color:#B84A1C;text-decoration:underline;">CBD Belapur (30-40m)</a></p><p style="margin:0;"><a href="/" style="color:#B84A1C;text-decoration:underline;">Home</a> &middot; <a href="/menu/" style="color:#B84A1C;text-decoration:underline;">Full Menu</a> &middot; <a href="/party-orders/" style="color:#B84A1C;text-decoration:underline;">Party Orders</a> &middot; <a href="/about/" style="color:#B84A1C;text-decoration:underline;">About Us</a> &middot; <a href="/reviews/" style="color:#B84A1C;text-decoration:underline;">Customer Reviews</a> &middot; <a href="/contact/" style="color:#B84A1C;text-decoration:underline;">Contact</a> &middot; <a href="/privacy/" style="color:#B84A1C;text-decoration:underline;">Privacy Policy</a> &middot; <a href="/terms/" style="color:#B84A1C;text-decoration:underline;">Terms of Service</a></p></div></footer></div>`;
+  return `<div style="font-family:'Outfit',sans-serif;color:#181411;background-color:#FAF7F2;min-height:100vh;display:flex;flex-direction:column;"><header style="border-bottom:1px solid #EAE4DC;background:#FAF7F2;position:sticky;top:0;z-index:10;"><div style="max-width:1200px;margin:0 auto;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;"><a href="/" style="font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;font-weight:bold;color:#B84A1C;text-decoration:none;">Bread &amp; Bite</a><nav aria-label="Main Navigation"><ul style="display:flex;flex-wrap:wrap;gap:1.25rem;list-style:none;margin:0;padding:0;font-size:0.875rem;font-weight:600;"><li><a href="/" style="color:${activePath === '/' ? '#B84A1C' : '#181411'};text-decoration:none;">Home</a></li><li><a href="/menu/" style="color:${activePath.startsWith('/menu/') ? '#B84A1C' : '#181411'};text-decoration:none;">Menu</a></li><li><a href="/party-orders/" style="color:${activePath === '/party-orders/' ? '#B84A1C' : '#181411'};text-decoration:none;">Party Orders</a></li><li><a href="/office-lunch-navi-mumbai/" style="color:${activePath === '/office-lunch-navi-mumbai/' ? '#B84A1C' : '#181411'};text-decoration:none;">Office Lunch</a></li><li><a href="/about/" style="color:${activePath === '/about/' ? '#B84A1C' : '#181411'};text-decoration:none;">About</a></li><li><a href="/reviews/" style="color:${activePath === '/reviews/' ? '#B84A1C' : '#181411'};text-decoration:none;">Reviews</a></li><li><a href="/contact/" style="color:${activePath === '/contact/' ? '#B84A1C' : '#181411'};text-decoration:none;">Contact</a></li><li><a href="/taloja/" style="color:#B84A1C;text-decoration:none;">Locations</a></li></ul></nav></div></header><main style="flex:1;max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem;width:100%;box-sizing:border-box;"><div style="text-align:center;margin-bottom:2.5rem;"><h1 style="font-family:'DM Serif Display',Georgia,serif;font-size:2.25rem;font-weight:normal;color:#181411;margin:0 0 0.75rem;line-height:1.2;">${h1}</h1>${subtitle ? `<p style="font-size:0.95rem;color:#574F4A;max-width:680px;margin:0 auto;line-height:1.6;">${subtitle}</p>` : ''}</div>${bodyHtml}</main><footer style="border-top:1px solid #EAE4DC;background:#FAF7F2;padding:2.5rem 1.5rem;margin-top:auto;"><div style="max-width:1100px;margin:0 auto;text-align:center;font-size:0.85rem;color:#574F4A;"><p style="margin:0 0 0.75rem;"><strong>Bread &amp; Bite Cloud Kitchen</strong> &middot; Shop 12, Ground Floor, Sector 11, Taloja Phase 1, Navi Mumbai 410208 &middot; Daily Slots: 11:15 AM – 3:30 PM &amp; 7:00 PM – 10:15 PM IST</p><p style="margin:0 0 0.75rem;"><strong>Order Online:</strong> <a href="/menu/" style="color:#B84A1C;text-decoration:underline;font-weight:600;">Kitchen Menu</a> &middot; <a href="/office-lunch-navi-mumbai/" style="color:#B84A1C;text-decoration:underline;font-weight:600;">Office Lunch</a> &middot; <a href="/party-orders/" style="color:#B84A1C;text-decoration:underline;font-weight:600;">Party &amp; Bulk Orders</a> &middot; <a href="${escapeAttr(ORDER_LINKS.googleProfile)}" target="_blank" rel="noopener noreferrer" style="color:#181411;text-decoration:underline;font-weight:600;">Google Business Profile</a> &middot; <a href="https://wa.me/919325629256" target="_blank" rel="nofollow noopener noreferrer" style="color:#181411;text-decoration:underline;font-weight:600;">WhatsApp Hotline (+91 93256 29256)</a></p><p style="margin:0 0 0.75rem;"><strong>Navi Mumbai Delivery Areas:</strong> <a href="/kharghar/" style="color:#B84A1C;text-decoration:underline;">Kharghar (20-30m)</a> &middot; <a href="/panvel/" style="color:#B84A1C;text-decoration:underline;">Panvel (25-35m)</a> &middot; <a href="/kamothe/" style="color:#B84A1C;text-decoration:underline;">Kamothe (20-30m)</a> &middot; <a href="/kalamboli/" style="color:#B84A1C;text-decoration:underline;">Kalamboli (25-35m)</a> &middot; <a href="/taloja/" style="color:#B84A1C;text-decoration:underline;">Taloja (10-20m)</a> &middot; <a href="/cbd-belapur/" style="color:#B84A1C;text-decoration:underline;">CBD Belapur (30-40m)</a></p><p style="margin:0;"><a href="/" style="color:#B84A1C;text-decoration:underline;">Home</a> &middot; <a href="/menu/" style="color:#B84A1C;text-decoration:underline;">Full Menu</a> &middot; <a href="/office-lunch-navi-mumbai/" style="color:#B84A1C;text-decoration:underline;">Office Lunch</a> &middot; <a href="/party-orders/" style="color:#B84A1C;text-decoration:underline;">Party Orders</a> &middot; <a href="/about/" style="color:#B84A1C;text-decoration:underline;">About Us</a> &middot; <a href="/reviews/" style="color:#B84A1C;text-decoration:underline;">Customer Reviews</a> &middot; <a href="/contact/" style="color:#B84A1C;text-decoration:underline;">Contact</a> &middot; <a href="/privacy/" style="color:#B84A1C;text-decoration:underline;">Privacy Policy</a> &middot; <a href="/terms/" style="color:#B84A1C;text-decoration:underline;">Terms of Service</a></p></div></footer></div>`;
 }
 
-function renderDishCard(item, areaName = null) {
+function renderDishCard(item, areaName = null, eager = false) {
   const cleanImg = item.image.split('?')[0];
   const altText = areaName
     ? `${item.name} delivery in ${areaName}, Navi Mumbai - Bread & Bite`
@@ -56,7 +57,7 @@ function renderDishCard(item, areaName = null) {
   return `
     <article style="background:#fff;border:1px solid #EAE4DC;border-radius:1rem;padding:1.25rem;">
       <a href="/menu/${item.slug}/" style="display:block;text-decoration:none;color:inherit;">
-        <img src="${cleanImg}" alt="${escapeAttr(altText)}" width="400" height="300" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0.75rem;margin-bottom:0.75rem;display:block;" />
+        <img src="${cleanImg}" alt="${escapeAttr(altText)}" width="400" height="300" loading="${eager ? 'eager' : 'lazy'}" style="width:100%;height:170px;object-fit:cover;border-radius:0.75rem;margin-bottom:0.75rem;display:block;" />
         <h3 style="font-size:1.05rem;margin:0 0 0.4rem;color:#181411;">${escapeHtmlText(item.name)}</h3>
       </a>
       <p style="font-size:0.85rem;color:#574F4A;line-height:1.5;margin:0 0 0.75rem;">${escapeHtmlText(item.description)}</p>
@@ -95,26 +96,46 @@ const bestsellersForHome = menuItems.filter((item) => item.isBestSeller).slice(0
 
 const homeBody = `
   <section style="margin-bottom:3rem;">
-    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;">
+    <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;">
       <a href="/menu/" style="background-color:#B84A1C;color:#FAF7F2;padding:0.75rem 1.5rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Explore Full Menu</a>
+      <a href="/office-lunch-navi-mumbai/" style="background-color:transparent;border:1px solid #181411;color:#181411;padding:0.75rem 1.5rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Office Lunch Delivery</a>
       <a href="/party-orders/" style="background-color:transparent;border:1px solid #181411;color:#181411;padding:0.75rem 1.5rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Party &amp; Bulk Orders</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:2.5rem;background:#fff;border:1px solid #EAE4DC;border-radius:1rem;padding:1.25rem;text-align:center;font-size:0.85rem;">
+      <div><strong style="color:#181411;display:block;">Weighed 500g Gravies</strong><span style="color:#574F4A;">Chicken Keema (Kheema) &amp; Korma ₹199</span></div>
+      <div><strong style="color:#2A6A4E;display:block;">100% Halal Fresh Chicken</strong><span style="color:#574F4A;">Separate cookware for veg sides</span></div>
+      <div><strong style="color:#181411;display:block;">Zero Packaging Fees</strong><span style="color:#574F4A;">Lunch 11:15 AM–3:30 PM &amp; Dinner 7:00–10:15 PM</span></div>
     </div>
 
     <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.75rem;color:#181411;text-align:center;margin-bottom:1.5rem;">Popular Dishes &amp; Value Combos</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">
-      ${bestsellersForHome.map((item) => renderDishCard(item)).join('')}
+      ${bestsellersForHome.map((item, idx) => renderDishCard(item, null, idx < 3)).join('')}
     </div>
+  </section>
+
+  <section style="margin-bottom:3rem;background:#fff;border:1px solid #EAE4DC;border-radius:1.25rem;padding:1.75rem;">
+    <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;color:#181411;margin:0 0 0.75rem;">Why 500g Direct Orders Beat Delivery Apps</h2>
+    <p style="font-size:0.875rem;color:#574F4A;margin:0 0 1rem;line-height:1.6;">Most delivery apps serve 200g–250g tubs with extra packaging and platform fees. Bread &amp; Bite cooks fresh 500g portions in Taloja Phase 1 at direct menu rates:</p>
+    <table style="width:100%;border-collapse:collapse;font-size:0.85rem;text-align:left;">
+      <thead><tr style="border-bottom:1px solid #EAE4DC;color:#574F4A;"><th style="padding:0.5rem 0;">Standard</th><th style="padding:0.5rem;">Bread &amp; Bite Direct</th><th style="padding:0.5rem;">Typical App Tub</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #EAE4DC;"><td style="padding:0.5rem 0;font-weight:600;">Gravy Weight</td><td style="padding:0.5rem;">500g (feeds 2 adults)</td><td style="padding:0.5rem;">200g–250g</td></tr>
+        <tr style="border-bottom:1px solid #EAE4DC;"><td style="padding:0.5rem 0;font-weight:600;">Packaging Fee</td><td style="padding:0.5rem;">₹0</td><td style="padding:0.5rem;">₹25–₹60</td></tr>
+        <tr><td style="padding:0.5rem 0;font-weight:600;">Free Delivery</td><td style="padding:0.5rem;">₹299+ (Taloja), ₹399+ (Kharghar/Kamothe/Kalamboli), ₹699+ (Panvel/Belapur)</td><td style="padding:0.5rem;">App surge &amp; distance fees</td></tr>
+      </tbody>
+    </table>
   </section>
 
   <section style="margin-bottom:3rem;background:#FAF7F2;border:1px solid #EAE4DC;border-radius:1.25rem;padding:1.75rem;">
     <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;color:#181411;margin-bottom:1rem;">Explore Menu Categories</h2>
     <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-      <a href="/menu/?category=combos" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Value Combos</a>
-      <a href="/menu/?category=gravy" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Chicken Gravies (500g)</a>
-      <a href="/menu/?category=roti" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Tandoori Roti &amp; Soft Pav</a>
-      <a href="/menu/?category=snacks" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Crispy Snacks &amp; Fries</a>
-      <a href="/menu/?category=burgers" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Crispy Chicken Burgers</a>
-      <a href="/menu/?category=dessert" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Warm Desserts</a>
+      <a href="/menu/?category=Combos" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Value Combos</a>
+      <a href="/menu/?category=Gravy" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Chicken Gravies (500g)</a>
+      <a href="/menu/?category=Roti" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Tandoori Roti &amp; Soft Pav</a>
+      <a href="/menu/?category=Snacks" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Crispy Snacks &amp; Fries</a>
+      <a href="/menu/?category=Burgers" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Crispy Chicken Burgers</a>
+      <a href="/menu/?category=Dessert" style="background:#fff;border:1px solid #EAE4DC;padding:0.5rem 1rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.85rem;font-weight:600;">Warm Desserts</a>
     </div>
   </section>
 
@@ -148,12 +169,12 @@ const menuBody = `
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;">
-      ${menuItems.map((item) => {
+      ${menuItems.map((item, idx) => {
   const cleanImg = item.image.split('?')[0];
   return `
         <article style="background:#fff;border:1px solid #EAE4DC;border-radius:1rem;padding:1.25rem;">
           <a href="/menu/${item.slug}/" style="display:block;text-decoration:none;color:inherit;">
-            <img src="${cleanImg}" alt="${escapeAttr(item.seoAlt || item.name)}" width="400" height="300" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:0.75rem;margin-bottom:0.75rem;display:block;" />
+            <img src="${cleanImg}" alt="${escapeAttr(item.seoAlt || item.name)}" width="400" height="300" loading="${idx < 4 ? 'eager' : 'lazy'}" style="width:100%;height:170px;object-fit:cover;border-radius:0.75rem;margin-bottom:0.75rem;display:block;" />
             <h2 style="font-size:1.15rem;margin:0 0 0.5rem;color:#181411;">${escapeHtmlText(item.name)}</h2>
           </a>
           <p style="font-size:0.875rem;color:#574F4A;line-height:1.5;margin:0 0 0.75rem;">${escapeHtmlText(item.description)}</p>
@@ -165,6 +186,27 @@ const menuBody = `
 }).join('')}
     </div>
   </section>
+  ${renderFaqsHtml(MENU_FAQS, 'Menu, Portions & Ordering FAQs')}
+`;
+
+const officeLunchBody = `
+  <section style="margin-bottom:3rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:2rem;">
+      ${OFFICE_LUNCH_TIERS.map((tier) => `
+      <div style="background:#fff;border:1px solid #EAE4DC;border-radius:1.25rem;padding:1.5rem;">
+        <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:#B84A1C;margin:0 0 0.25rem;">${escapeHtmlText(tier.audience)}</p>
+        <h2 style="font-size:1.25rem;color:#181411;margin:0 0 0.5rem;">${escapeHtmlText(tier.title)}</h2>
+        <p style="font-size:0.875rem;color:#574F4A;line-height:1.6;margin:0 0 0.75rem;">${escapeHtmlText(tier.details)}</p>
+        <strong style="font-size:0.95rem;color:#181411;">${escapeHtmlText(tier.price)}</strong>
+      </div>`).join('')}
+    </div>
+    <p style="text-align:center;font-size:0.875rem;color:#574F4A;margin:0 0 1.25rem;">Delivered hot during Lunch Slot (11:15 AM – 3:30 PM IST) to CBD Belapur, Kharghar, Taloja MIDC, Kamothe, Kalamboli &amp; Panvel in microwave-safe sealed containers.</p>
+    <div style="text-align:center;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+      <a href="/menu/" style="background:#B84A1C;color:#FAF7F2;padding:0.85rem 1.75rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Order Lunch Online</a>
+      <a href="https://wa.me/919325629256?text=${encodeURIComponent('Hi Bread & Bite, we want to order office lunch delivery in Navi Mumbai.')}" style="border:1px solid #181411;color:#181411;padding:0.85rem 1.75rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Order on WhatsApp</a>
+    </div>
+  </section>
+  ${renderFaqsHtml(OFFICE_LUNCH_FAQS, 'Office Lunch Delivery FAQs')}
 `;
 
 const partyOrdersBody = `
@@ -198,10 +240,12 @@ const aboutBody = `
       <li><strong>Homestyle Slow Cooking:</strong> Freshly ground garam masalas and roasted cashews.</li>
       <li><strong>Clay Oven Rotis:</strong> Whole wheat rotis baked fresh on order.</li>
     </ul>
-    <div style="text-align:center;margin-top:2rem;">
+    <div style="text-align:center;margin-top:2rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
       <a href="/menu/" style="display:inline-block;background:#B84A1C;color:#FAF7F2;padding:0.75rem 1.75rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">View Kitchen Menu</a>
+      <a href="/office-lunch-navi-mumbai/" style="display:inline-block;border:1px solid #181411;color:#181411;padding:0.75rem 1.75rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Office Lunch Delivery</a>
     </div>
   </section>
+  ${renderFaqsHtml(ABOUT_FAQS, 'About Our Kitchen FAQs')}
 `;
 
 const reviewsBody = `
@@ -289,18 +333,37 @@ function renderDishBody(item) {
     .filter(Boolean);
 
   return `
+    <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:#8C827A;margin-bottom:1.25rem;">
+      <a href="/" style="color:#574F4A;text-decoration:none;">Home</a> /
+      <a href="/menu/" style="color:#574F4A;text-decoration:none;">Menu</a> /
+      <span style="color:#181411;font-weight:600;">${escapeHtmlText(item.shortName || item.name)}</span>
+    </nav>
+
     <section style="background:#fff;border:1px solid #EAE4DC;border-radius:1.5rem;padding:1.75rem;margin-bottom:2.5rem;">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;align-items:center;">
         <img src="${cleanImg}" alt="${escapeAttr(item.seoAlt || item.name)}" width="800" height="600" style="width:100%;height:auto;border-radius:1rem;display:block;object-fit:cover;" />
         <div>
           <p style="font-size:0.8rem;font-weight:700;text-transform:uppercase;color:#B84A1C;margin:0 0 0.5rem;">${escapeHtmlText(item.category)} · ${escapeHtmlText(item.type)} · ${escapeHtmlText(item.portion || 'Standard')}</p>
           <p style="font-size:0.95rem;color:#574F4A;line-height:1.65;margin:0 0 1rem;">${escapeHtmlText(item.longDescription || item.description)}</p>
-          <p style="font-size:1.4rem;font-weight:700;color:#181411;margin:0 0 1rem;">₹${item.price} <span style="font-size:0.85rem;font-weight:500;color:#574F4A;">· Serves ${escapeHtmlText(item.serves || '1–2')} · Prep ${escapeHtmlText(item.prepTime || '15 mins')}</span></p>
+          <table style="width:100%;border-collapse:collapse;font-size:0.82rem;margin:0 0 1rem;border:1px solid #EAE4DC;">
+            <tr><td style="padding:0.45rem 0.65rem;border-bottom:1px solid #EAE4DC;color:#574F4A;">Portion</td><td style="padding:0.45rem 0.65rem;border-bottom:1px solid #EAE4DC;font-weight:600;">${escapeHtmlText(item.portion || 'Standard')}</td></tr>
+            <tr><td style="padding:0.45rem 0.65rem;border-bottom:1px solid #EAE4DC;color:#574F4A;">Serves</td><td style="padding:0.45rem 0.65rem;border-bottom:1px solid #EAE4DC;font-weight:600;">${escapeHtmlText(item.serves || '1–2')}</td></tr>
+            <tr><td style="padding:0.45rem 0.65rem;border-bottom:1px solid #EAE4DC;color:#574F4A;">Cook Time</td><td style="padding:0.45rem 0.65rem;border-bottom:1px solid #EAE4DC;font-weight:600;">${escapeHtmlText(item.prepTime || '15 mins')}</td></tr>
+            <tr><td style="padding:0.45rem 0.65rem;color:#574F4A;">Kitchen Standard</td><td style="padding:0.45rem 0.65rem;font-weight:600;">${item.type === 'Veg' ? 'Separate Veg Cookware' : '100% Halal Fresh Chicken'}</td></tr>
+          </table>
+          <p style="font-size:1.4rem;font-weight:700;color:#181411;margin:0 0 1rem;">₹${item.price} <span style="font-size:0.85rem;font-weight:500;color:#574F4A;">(₹0 packaging fee)</span></p>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a href="https://wa.me/919325629256?text=${encodeURIComponent(`Hi Bread & Bite, I want to order ${item.name} (₹${item.price}).`)}" style="background:#B84A1C;color:#FAF7F2;padding:0.75rem 1.5rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Order on WhatsApp</a>
             <a href="/menu/" style="border:1px solid #181411;color:#181411;padding:0.75rem 1.5rem;border-radius:9999px;text-decoration:none;font-weight:700;font-size:0.85rem;text-transform:uppercase;">Full Menu</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section style="margin-bottom:2.5rem;background:#fff;border:1px solid #EAE4DC;border-radius:1.25rem;padding:1.25rem;text-align:center;">
+      <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.25rem;color:#181411;margin:0 0 0.75rem;">Delivery Coverage Across Navi Mumbai</h2>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:0.65rem;">
+        ${LOCATIONS.map((l) => `<a href="/${l.slug}/" style="background:#FAF7F2;border:1px solid #EAE4DC;padding:0.4rem 0.85rem;border-radius:9999px;color:#181411;text-decoration:none;font-size:0.8rem;font-weight:600;">${escapeHtmlText(l.name)} (${escapeHtmlText(l.deliveryTime)}m)</a>`).join('')}
       </div>
     </section>
 
@@ -344,6 +407,18 @@ function renderLocationBody(loc) {
       </div>
     </div>
 
+    <section style="margin-bottom:3rem;background:#fff;border:1px solid #EAE4DC;border-radius:1.25rem;padding:1.75rem;">
+      <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;color:#181411;margin:0 0 0.75rem;">Delivery &amp; Cart Costing for ${escapeHtmlText(loc.name)}</h2>
+      <p style="font-size:0.875rem;color:#574F4A;margin:0 0 1rem;">₹0 packaging fees or hidden charges. Cooked fresh in Sector 11, Taloja Phase 1 (Lunch 11:15 AM–3:30 PM &amp; Dinner 7:00 PM–10:15 PM IST).</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.85rem;text-align:left;margin-bottom:1rem;">
+        <thead><tr style="border-bottom:1px solid #EAE4DC;color:#574F4A;"><th style="padding:0.5rem 0;">Minimum Order</th><th style="padding:0.5rem;">Delivery Fee</th><th style="padding:0.5rem;">Free Delivery</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:0.6rem 0;font-weight:700;">₹${loc.pricing?.minOrder}</td><td style="padding:0.6rem;font-weight:700;color:#B84A1C;">₹${loc.pricing?.deliveryFee} (below ₹${loc.pricing?.freeAbove})</td><td style="padding:0.6rem;font-weight:700;color:#2A6A4E;">₹${loc.pricing?.freeAbove}+</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.82rem;color:#574F4A;margin:0;">${escapeHtmlText(loc.pricing?.tip || '')}</p>
+    </section>
+
     <section style="margin-bottom:3rem;">
       ${sectionsHtml}
     </section>
@@ -351,7 +426,7 @@ function renderLocationBody(loc) {
     <section style="margin-bottom:3rem;">
       <h2 style="font-family:'DM Serif Display',Georgia,serif;font-size:1.75rem;color:#181411;text-align:center;margin-bottom:1.5rem;">Popular Dishes Delivered to ${escapeHtmlText(loc.name)}</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;">
-        ${locDishes.map((item) => renderDishCard(item, loc.name)).join('')}
+        ${locDishes.map((item, idx) => renderDishCard(item, loc.name, idx < 2)).join('')}
       </div>
     </section>
 
@@ -415,9 +490,32 @@ function buildRoutes() {
       outDir: path.join(DIST_DIR, 'party-orders'),
       ...STATIC_ROUTES_META['/party-orders/'],
       breadcrumbs: [{ name: 'Party & Bulk Orders', path: '/party-orders/' }],
+      areaServed: {
+        name: 'Navi Mumbai',
+        fullName: 'Taloja, Kharghar, Kamothe, Kalamboli, Panvel & CBD Belapur, Navi Mumbai',
+        pinCode: '410208',
+        serviceName: 'Party & Bulk Food Catering in Navi Mumbai — Bread & Bite'
+      },
       h1: 'Party &amp; Bulk Chicken Orders in Navi Mumbai',
       subtitle: 'Honest 500g portions scaled up from 5 portions (8–10 guests) to 100+ guests across Taloja, Kharghar, Panvel, and CBD Belapur.',
       bodyHtml: partyOrdersBody,
+      priority: '0.85',
+      changefreq: 'weekly'
+    },
+    {
+      path: '/office-lunch-navi-mumbai/',
+      outDir: path.join(DIST_DIR, 'office-lunch-navi-mumbai'),
+      ...STATIC_ROUTES_META['/office-lunch-navi-mumbai/'],
+      breadcrumbs: [{ name: 'Office Lunch Delivery', path: '/office-lunch-navi-mumbai/' }],
+      areaServed: {
+        name: 'CBD Belapur, Kharghar & Taloja MIDC',
+        fullName: 'CBD Belapur, Kharghar, Taloja MIDC, Kamothe, Kalamboli & Panvel, Navi Mumbai',
+        pinCode: '400614',
+        serviceName: 'Office Lunch & Corporate Meal Delivery in Navi Mumbai — Bread & Bite'
+      },
+      h1: 'Hot Homestyle Office Lunch Delivery in Navi Mumbai',
+      subtitle: 'Full 500g portions of 100% Halal Chicken Keema (Kheema), Chicken Korma, and Tandoori Rotis delivered to CBD Belapur, Kharghar, and Taloja MIDC offices.',
+      bodyHtml: officeLunchBody,
       priority: '0.85',
       changefreq: 'weekly'
     },
@@ -587,7 +685,7 @@ function injectHeadTags(baseHtml, route) {
   html = html.replace(/<meta data-rh="true" name="geo\.position" content=".*?" \/>/, `<meta data-rh="true" name="geo.position" content="${escapeAttr(geo.position)}" />`);
   html = html.replace(/<meta data-rh="true" name="ICBM" content=".*?" \/>/, `<meta data-rh="true" name="ICBM" content="${escapeAttr(geo.icbm)}" />`);
 
-  html = html.replace(/<link data-rh="true" rel="canonical" href=".*?" \/>/, `<link data-rh="true" rel="canonical" href="${escapeAttr(canonicalUrl)}" />\n  <link data-rh="true" rel="alternate" hrefLang="en-IN" href="${escapeAttr(canonicalUrl)}" />\n  <link data-rh="true" rel="alternate" hrefLang="x-default" href="${escapeAttr(canonicalUrl)}" />`);
+  html = html.replace(/<link data-rh="true" rel="canonical" href=".*?" \/>/, `<link data-rh="true" rel="canonical" href="${escapeAttr(canonicalUrl)}" />\n  <link data-rh="true" rel="alternate" hreflang="en-IN" href="${escapeAttr(canonicalUrl)}" />\n  <link data-rh="true" rel="alternate" hreflang="x-default" href="${escapeAttr(canonicalUrl)}" />`);
 
   html = html.replace(/<meta data-rh="true" property="og:url" content=".*?" \/>/, `<meta data-rh="true" property="og:url" content="${escapeAttr(canonicalUrl)}" />`);
   html = html.replace(/<meta data-rh="true" property="og:title" content=".*?" \/>/, `<meta data-rh="true" property="og:title" content="${escapeAttr(pageTitle)}" />`);

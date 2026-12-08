@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "../context/CartContext";
 import { useKitchenStatus } from "../hooks/useKitchenStatus";
 import { LOCATIONS } from "../../data/locations";
+import { EVENTS, trackEvent } from "../utils/analytics";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -92,7 +93,7 @@ function Navbar() {
             <NavLink to="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-[#EAE4DC] flex items-center justify-center p-1 shadow-2xs transition-transform duration-200 group-hover:scale-105">
                 <img
-                  src="/Logo.png"
+                  src="/logo.webp"
                   alt="Bread & Bite"
                   width={36}
                   height={36}
@@ -216,6 +217,7 @@ function Navbar() {
               href={whatsappLink}
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#181411] hover:bg-[#B84A1C] text-white text-xs font-medium tracking-wide transition-all duration-200 shadow-2xs hover:shadow-xs active:scale-98"
             >
               <FaWhatsapp size={12} className="opacity-80" />
@@ -286,7 +288,7 @@ function Navbar() {
                     >
                       <div className="w-8 h-8 rounded-xl bg-white border border-[#EAE4DC] flex items-center justify-center p-1 shadow-2xs transition-transform duration-200 group-hover:scale-105">
                         <img
-                          src="/Logo.png"
+                          src="/logo.webp"
                           alt="Bread & Bite"
                           width={32}
                           height={32}
@@ -429,6 +431,7 @@ function Navbar() {
                       href={whatsappLink}
                       target="_blank"
                       rel="nofollow noopener noreferrer"
+                      onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
                       className="btn-primary w-full py-3.5 text-xs uppercase tracking-wider font-bold shadow-tactile-md flex items-center justify-center gap-2 rounded-xl transition-all active:scale-[0.99]"
                     >
                       <FaWhatsapp size={16} />

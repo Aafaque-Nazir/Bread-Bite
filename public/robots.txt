@@ -18,6 +18,14 @@ Disallow: /thank-you
 Disallow: /thank-you/
 Disallow: /out/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cart
+Disallow: /cart/
+Disallow: /thank-you
+Disallow: /thank-you/
+Disallow: /out/
+
 User-agent: ChatGPT-User
 Allow: /
 
@@ -32,6 +40,9 @@ Disallow: /thank-you
 Disallow: /thank-you/
 Disallow: /out/
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 Disallow: /cart
@@ -39,6 +50,12 @@ Disallow: /cart/
 Disallow: /thank-you
 Disallow: /thank-you/
 Disallow: /out/
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
 
 User-agent: Applebot-Extended
 Allow: /

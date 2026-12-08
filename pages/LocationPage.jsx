@@ -13,6 +13,7 @@ import menuItems from '../data/MenuItems';
 import { LOCATIONS, getLocationBySlug } from '../data/locations';
 import { getLocationMeta } from '../data/seoConfig';
 import { savePreferredCity } from '../data/deliveryCities';
+import { EVENTS, trackEvent } from '../src/utils/analytics';
 
 /**
  * LocationPage — Reusable, SEO-optimized landing page for each delivery area.
@@ -153,6 +154,7 @@ const LocationPage = () => {
                 href={whatsappLink}
                 target="_blank"
                 rel="nofollow noopener noreferrer"
+                onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
                 className="btn-primary py-3.5 px-8 text-xs uppercase tracking-wider font-bold shadow-tactile-md justify-center"
               >
                 <FaWhatsapp size={16} />
@@ -403,15 +405,17 @@ const LocationPage = () => {
                       ) : (
                         <div className="flex items-center gap-2 bg-[#F4EFE6] rounded-full px-1.5 py-1 border border-[#EAE4DC]">
                           <button
-                            onClick={() => updateQuantity(item.id, qty - 1)}
-                            className="w-6 h-6 rounded-full bg-white border border-[#EAE4DC] flex items-center justify-center text-[#574F4A] hover:text-[#B84A1C] transition-colors"
+                            onClick={() => updateQuantity(item.id, -1)}
+                            aria-label="Decrease quantity"
+                            className="w-6 h-6 rounded-full bg-white border border-[#EAE4DC] flex items-center justify-center text-[#574F4A] hover:text-[#B84A1C] transition-colors cursor-pointer"
                           >
                             {qty === 1 ? <FaTrash size={8} /> : <FaMinus size={8} />}
                           </button>
                           <span className="text-xs font-bold text-[#181411] w-4 text-center">{qty}</span>
                           <button
-                            onClick={() => updateQuantity(item.id, qty + 1)}
-                            className="w-6 h-6 rounded-full bg-[#B84A1C] text-white flex items-center justify-center hover:bg-[#9A3D15] transition-colors"
+                            onClick={() => updateQuantity(item.id, 1)}
+                            aria-label="Increase quantity"
+                            className="w-6 h-6 rounded-full bg-[#B84A1C] text-white flex items-center justify-center hover:bg-[#9A3D15] transition-colors cursor-pointer"
                           >
                             <FaPlus size={8} />
                           </button>
@@ -677,6 +681,7 @@ const LocationPage = () => {
               href={whatsappLink}
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
               className="btn-primary py-3.5 px-8 text-xs uppercase tracking-wider font-bold shadow-tactile-md justify-center"
             >
               <FaWhatsapp size={16} />

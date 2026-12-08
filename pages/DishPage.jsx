@@ -9,6 +9,7 @@ import menuItems, { getMenuItemBySlug } from '../data/MenuItems';
 import { getDishMeta } from '../data/seoConfig';
 import { LOCATIONS } from '../data/locations';
 import { ORDER_LINKS } from '../data/orderLinks';
+import { EVENTS, trackEvent } from '../src/utils/analytics';
 
 const DishPage = () => {
   const { slug } = useParams();
@@ -211,6 +212,7 @@ const DishPage = () => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="nofollow noopener noreferrer"
+                  onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
                   className="btn-outline py-3.5 px-6 text-xs uppercase tracking-wider sm:flex-1"
                 >
                   <span>Order on WhatsApp</span>
@@ -223,11 +225,11 @@ const DishPage = () => {
                   <span>Back to Full Menu</span>
                 </Link>
                 <div className="flex items-center gap-3">
-                  <a href={ORDER_LINKS.swiggy} target="_blank" rel="nofollow noopener noreferrer" className="hover:text-[#B84A1C] font-semibold">
+                  <a href={ORDER_LINKS.swiggy} target="_blank" rel="nofollow noopener noreferrer" onClick={() => trackEvent(EVENTS.SWIGGY_CLICK)} className="hover:text-[#B84A1C] font-semibold">
                     Swiggy
                   </a>
                   <span>·</span>
-                  <a href={ORDER_LINKS.zomato} target="_blank" rel="nofollow noopener noreferrer" className="hover:text-[#B84A1C] font-semibold">
+                  <a href={ORDER_LINKS.zomato} target="_blank" rel="nofollow noopener noreferrer" onClick={() => trackEvent(EVENTS.ZOMATO_CLICK)} className="hover:text-[#B84A1C] font-semibold">
                     Zomato
                   </a>
                 </div>

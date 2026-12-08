@@ -6,28 +6,33 @@ const menuItems = [
     name: "Chicken Keema Boneless - 500gms",
     shortName: "Chicken Keema Boneless (500g)",
     description: "500g rich chicken keema cooked in whole spices, onions, and fresh coriander. 100% boneless, hot and flavorful.",
-    longDescription: "Our signature 500-gram boneless chicken keema is slow-cooked fresh on order using finely minced 100% Halal chicken breast and thigh, caramelized onions, ginger-garlic paste, whole garam masala, and fresh coriander. Served piping hot in a spill-proof 500g container with fresh lemon — easily feeds two hungry adults.",
+    longDescription: "Our signature 500-gram boneless chicken keema (also spelled chicken kheema) is slow-cooked fresh on order using finely minced 100% Halal chicken breast and thigh, caramelized onions, ginger-garlic paste, whole garam masala, and fresh coriander. Served piping hot in a spill-proof 500g container with fresh lemon — easily feeds two hungry adults.",
     price: 199,
     category: "Gravy",
     type: "Non-Veg",
     portion: "500gms",
+    weightGrams: 500,
     serves: "2 Adults",
     prepTime: "15–20 mins",
     image: "/images/chicken-keema.webp",
-    seoAlt: "Chicken Keema Boneless 500g Portion - Fresh Food Delivery in Taloja, Navi Mumbai | Bread & Bite",
+    seoAlt: "Chicken Keema Boneless 500g (Chicken Kheema) - Fresh Food Delivery in Taloja, Navi Mumbai | Bread & Bite",
     isBestSeller: true,
     isNew: false,
     tags: ["500g", "Boneless", "Halal"],
     pairings: ["ladi-pav-4-pieces", "tandoori-roti"],
-    keywords: "chicken keema 500g navi mumbai, boneless chicken keema taloja, chicken keema delivery kharghar, halal keema delivery panvel",
+    keywords: "chicken keema 500g navi mumbai, chicken kheema taloja, boneless chicken keema taloja, kheema pav kharghar, chicken keema delivery kharghar, halal keema delivery panvel",
     faqs: [
       {
         question: "How many people does the 500g Chicken Keema Boneless serve?",
-        answer: "One 500g portion of Chicken Keema Boneless comfortably serves 2 adults when paired with 4 ladi pavs or 2–3 tandoori rotis."
+        answer: "One 500g portion of Chicken Keema (Kheema) Boneless comfortably serves 2 adults when paired with 4 ladi pavs or 2–3 tandoori rotis."
       },
       {
         question: "Is the Chicken Keema 100% boneless and Halal?",
         answer: "Yes. We use 100% Halal fresh boneless chicken sourced daily — never frozen meat or pre-cooked stored gravies."
+      },
+      {
+        question: "Is Chicken Keema the same as Chicken Kheema?",
+        answer: "Yes — 'keema' and 'kheema' refer to the same finely minced homestyle chicken dish. At Bread & Bite, our 500g Chicken Keema/Kheema is slow-cooked fresh on order for delivery across Taloja, Kharghar, Kamothe, Kalamboli, Panvel, and CBD Belapur."
       }
     ]
   },
@@ -42,6 +47,7 @@ const menuItems = [
     category: "Gravy",
     type: "Non-Veg",
     portion: "500gms",
+    weightGrams: 500,
     serves: "2 Adults",
     prepTime: "15–20 mins",
     image: "/images/chicken-korma.webp",
@@ -50,7 +56,7 @@ const menuItems = [
     isNew: false,
     tags: ["500g", "Halal"],
     pairings: ["tandoori-roti", "ladi-pav-4-pieces"],
-    keywords: "chicken korma 500g navi mumbai, mughlai chicken korma taloja, chicken korma delivery kharghar, halal chicken curry panvel",
+    keywords: "chicken korma 500g navi mumbai, chicken korma price taloja, mughlai chicken korma kharghar, chicken korma delivery panvel, halal chicken curry kamothe",
     faqs: [
       {
         question: "Is Chicken Korma very spicy?",
@@ -66,22 +72,23 @@ const menuItems = [
     id: 3,
     slug: "random-chicken-gravy-500g",
     name: "Random Chicken Gravy - 500gms",
-    shortName: "Chef's Daily Special Chicken Gravy (500g)",
+    shortName: "Homestyle Chicken Gravy (500g)",
     description: "500g chef's daily special chicken curry cooked homestyle with rich traditional spices and thick masala gravy.",
     longDescription: "Our kitchen's rotating daily special homestyle chicken curry in a generous 500g portion. Fresh Halal chicken cooked in a comforting Mumbai-style onion-tomato masala with whole spices and fresh coriander — ideal when you want an everyday homestyle non-veg meal.",
     price: 199,
     category: "Gravy",
     type: "Non-Veg",
     portion: "500gms",
+    weightGrams: 500,
     serves: "2 Adults",
     prepTime: "15–20 mins",
     image: "/images/random-chicken-gravy.webp",
-    seoAlt: "Chef's Daily Special Chicken Gravy 500g - Homestyle Curry Delivery Taloja | Bread & Bite",
+    seoAlt: "Homestyle Chicken Curry Gravy 500g - Fresh Chicken Masala Delivery Taloja | Bread & Bite",
     isBestSeller: false,
     isNew: true,
     tags: ["500g", "Daily Special", "Halal"],
     pairings: ["tandoori-roti", "ladi-pav-4-pieces"],
-    keywords: "homestyle chicken curry taloja, 500g chicken gravy navi mumbai, chicken masala delivery kharghar",
+    keywords: "homestyle chicken curry taloja, chicken gravy order navi mumbai, 500g chicken gravy kharghar, chicken masala delivery panvel",
     faqs: [
       {
         question: "What is included in Random Chicken Gravy (500g)?",
@@ -123,8 +130,8 @@ const menuItems = [
     slug: "ladi-pav-4-pieces",
     name: "Pav - 4 pieces",
     shortName: "Soft Bakery Ladi Pav (4 pcs)",
-    description: "Set of 4 soft, fresh golden ladi pavs. The classic pair with hot Chicken Keema.",
-    longDescription: "Four fresh, pillowy-soft Mumbai bakery ladi pavs baked daily and packed warm. The classic street-style pairing for soaking up our 500g boneless Chicken Keema or homestyle chicken gravies.",
+    description: "Set of 4 soft, fresh golden ladi pavs (laadi pav) for ₹30. The classic Mumbai bakery pair with hot Chicken Keema.",
+    longDescription: "Four fresh, pillowy-soft Mumbai bakery ladi pavs (also searched as laadi pav) baked daily and packed warm at ₹30 per 4-piece pack. While a traditional bakery tray or full ladi typically contains 6 pavs, our 4-piece fresh pack is sized specifically to soak up one 500g container of boneless Chicken Keema (Kheema) without leftovers.",
     price: 30,
     category: "Roti",
     type: "Veg",
@@ -132,16 +139,24 @@ const menuItems = [
     serves: "1–2 People",
     prepTime: "5 mins",
     image: "/images/pav.webp",
-    seoAlt: "Soft Bakery Ladi Pav 4 Pcs - Fresh Pav Delivery Taloja | Bread & Bite",
+    seoAlt: "Soft Bakery Ladi Pav 4 Pcs (Laadi Pav) - Fresh Pav Delivery Taloja | Bread & Bite",
     isBestSeller: true,
     isNew: false,
     tags: ["4 Pcs", "Soft & Fresh"],
     pairings: ["chicken-keema-boneless-500g", "keema-pav-meal"],
-    keywords: "ladi pav delivery taloja, soft pav kharghar, keema pav bread navi mumbai",
+    keywords: "ladi pav delivery taloja, ladi pav price navi mumbai, 1 ladi pav price in mumbai, laadi pav kharghar, soft pav online navi mumbai, keema pav bread",
     faqs: [
       {
-        question: "How many pav pieces come in one order?",
-        answer: "Each order includes 4 fresh bakery ladi pav pieces for ₹30."
+        question: "How many pav pieces come in one Bread & Bite order?",
+        answer: "Each Bread & Bite pack includes 4 fresh, soft Mumbai bakery ladi pav pieces for ₹30. For a complete meal, order the Keema Pav Meal combo (500g boneless Chicken Keema + 4 Ladi Pavs) at ₹219."
+      },
+      {
+        question: "How many pav are in 1 traditional Mumbai bakery ladi, and what is the price?",
+        answer: "A standard Mumbai bakery ladi sheet usually comes with 6 pavs (or a larger 12-pav tray). At Bread & Bite, we serve fresh 4-piece bakery ladi pav packs at ₹30 so they stay warm and match one 500g gravy portion for 2 adults."
+      },
+      {
+        question: "Can I order extra Ladi Pavs with Chicken Keema or Kheema?",
+        answer: "Yes. You can add as many 4-piece Ladi Pav packs (₹30 each) as you want from our Menu or inside the Cart quick add-ons strip before WhatsApp checkout."
       }
     ]
   },
@@ -158,6 +173,7 @@ const menuItems = [
     category: "Snacks",
     type: "Veg",
     portion: "200g",
+    weightGrams: 200,
     serves: "1–2 People",
     prepTime: "10–12 mins",
     image: "/images/french-fries.webp",
@@ -216,7 +232,7 @@ const menuItems = [
     portion: "1 Burger",
     serves: "1 Person",
     prepTime: "12–15 mins",
-    image: "/images/crispy-chicken-burger.jpg",
+    image: "/images/crispy-chicken-burger.webp",
     seoAlt: "Crispy Chicken Burger - Fresh Halal Burger Delivery Taloja & Kharghar | Bread & Bite",
     isBestSeller: true,
     isNew: false,
@@ -238,22 +254,23 @@ const menuItems = [
     name: "Keema Pav Meal",
     shortName: "Keema Pav Meal Combo",
     description: "500g Chicken Keema Boneless served with 4 soft ladi pavs. Filling meal for 2 people.",
-    longDescription: "Our #1 bestseller combo: a full 500-gram portion of slow-cooked boneless Chicken Keema paired with 4 soft Mumbai bakery ladi pavs and fresh lemon. Complete, filling lunch or dinner for two at ₹219 (Save ₹10 compared to ordering separately).",
+    longDescription: "Our #1 bestseller combo: a full 500-gram portion of slow-cooked boneless Chicken Keema (also spelled Chicken Kheema) paired with 4 soft Mumbai bakery ladi pavs and fresh lemon. Complete, filling lunch or dinner for two at ₹219 (Save ₹10 compared to ordering separately).",
     price: 219,
     originalPrice: 229,
     discount: "Save ₹10",
     category: "Combos",
     type: "Non-Veg",
     portion: "500g Keema + 4 Pav",
+    weightGrams: 500,
     serves: "2 Adults",
     prepTime: "15–20 mins",
-    image: "/images/keema-pav-meal.jpg",
-    seoAlt: "Keema Pav Meal Combo (500g Keema + 4 Pav) - Bestseller Food Delivery Navi Mumbai | Bread & Bite",
+    image: "/images/keema-pav-meal.webp",
+    seoAlt: "Keema Pav Meal Combo (500g Keema + 4 Pav) - Kheema Pav Delivery Navi Mumbai | Bread & Bite",
     isBestSeller: true,
     isNew: true,
     tags: ["Bestseller Meal", "500g Keema + 4 Pav"],
     pairings: ["choco-lava-cake", "french-fries-200g"],
-    keywords: "keema pav taloja, keema pav delivery kharghar, chicken keema pav combo navi mumbai, keema pav panvel",
+    keywords: "keema pav taloja, kheema pav navi mumbai, keema pav delivery kharghar, chicken keema pav combo navi mumbai, kheema roti near me, keema pav panvel",
     faqs: [
       {
         question: "What comes in the Keema Pav Meal combo?",
@@ -278,9 +295,10 @@ const menuItems = [
     category: "Combos",
     type: "Non-Veg",
     portion: "500g Korma + 2 Roti",
+    weightGrams: 500,
     serves: "1–2 People",
     prepTime: "15–20 mins",
-    image: "/images/chicken-korma-roti-meal.jpg?v=2",
+    image: "/images/chicken-korma-roti-meal.webp",
     seoAlt: "Chicken Korma and Roti Meal (500g Korma + 2 Roti) - Value Meal Delivery Taloja | Bread & Bite",
     isBestSeller: true,
     isNew: false,
@@ -309,7 +327,7 @@ const menuItems = [
     portion: "Burger + 200g Fries",
     serves: "1 Person",
     prepTime: "12–15 mins",
-    image: "/images/burger-fries-combo.jpg",
+    image: "/images/burger-fries-combo.webp",
     seoAlt: "Crispy Chicken Burger and 200g Fries Combo - Value Fast Food Delivery Navi Mumbai | Bread & Bite",
     isBestSeller: false,
     isNew: false,
@@ -338,7 +356,7 @@ const menuItems = [
     portion: "1 pc",
     serves: "1 Person",
     prepTime: "10–12 mins",
-    image: "/images/choco-lava-cake.jpg",
+    image: "/images/choco-lava-cake.webp",
     seoAlt: "Warm Choco Lava Cake with Molten Fudge Centre - Fresh Dessert Delivery Navi Mumbai | Bread & Bite",
     isBestSeller: true,
     isNew: true,
@@ -359,9 +377,9 @@ export const CATEGORIES_DATA = [
   { id: "Gravy", name: "Gravy (500g)", image: "/images/chicken-korma.webp", description: "500g Chicken Gravies" },
   { id: "Roti", name: "Roti & Pav", image: "/images/tandoori-roti.webp", description: "Tandoori Roti & Fresh Pav" },
   { id: "Snacks", name: "Snacks", image: "/images/french-fries.webp", description: "Fries & Hot Maggi" },
-  { id: "Burgers", name: "Burgers", image: "/images/crispy-chicken-burger.jpg", description: "Crispy Chicken Burgers" },
-  { id: "Dessert", name: "Dessert", image: "/images/choco-lava-cake.jpg", description: "Warm Cakes & Desserts" },
-  { id: "Combos", name: "Combos", image: "/images/keema-pav-meal.jpg", description: "Meals & Combos" }
+  { id: "Burgers", name: "Burgers", image: "/images/crispy-chicken-burger.webp", description: "Crispy Chicken Burgers" },
+  { id: "Dessert", name: "Dessert", image: "/images/choco-lava-cake.webp", description: "Warm Cakes & Desserts" },
+  { id: "Combos", name: "Combos", image: "/images/keema-pav-meal.webp", description: "Meals & Combos" }
 ];
 
 export function getMenuItemBySlug(slug) {

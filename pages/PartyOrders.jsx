@@ -23,6 +23,7 @@ import {
   sanitizeSafeUrl,
   safeParseJSON
 } from '../src/utils/security';
+import { EVENTS, trackEvent } from '../src/utils/analytics';
 import toast from 'react-hot-toast';
 
 const PARTY_META = STATIC_ROUTES_META['/party-orders/'];
@@ -100,6 +101,7 @@ const PartyOrders = () => {
       `https://wa.me/919325629256?text=${encodeURIComponent(msg)}`,
       'https://wa.me/919325629256'
     );
+    trackEvent(EVENTS.PARTY_QUOTE_SUBMIT);
     setSubmittedUrl(url);
     window.open(url, '_blank', 'noopener,noreferrer');
   };
@@ -112,6 +114,12 @@ const PartyOrders = () => {
         url="/party-orders/"
         keywords={PARTY_META.keywords}
         breadcrumbs={[{ name: 'Party & Bulk Orders', path: '/party-orders/' }]}
+        areaServed={{
+          name: 'Navi Mumbai',
+          fullName: 'Taloja, Kharghar, Kamothe, Kalamboli, Panvel & CBD Belapur, Navi Mumbai',
+          pinCode: '410208',
+          serviceName: 'Party & Bulk Food Catering in Navi Mumbai — Bread & Bite'
+        }}
         faqs={PARTY_FAQS}
       />
 

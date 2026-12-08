@@ -1,13 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { FaCheckCircle, FaTruck, FaHandsWash, FaRupeeSign, FaFireAlt, FaUtensils, FaDrumstickBite, FaBreadSlice } from 'react-icons/fa';
+import { FaCheckCircle, FaTruck, FaHandsWash, FaRupeeSign, FaFireAlt, FaUtensils, FaDrumstickBite, FaBreadSlice, FaChevronDown } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import SEO from "../src/components/SEO";
 import { STATIC_ROUTES_META } from "../data/seoConfig";
+import { ABOUT_FAQS } from "../data/faqs";
+import { EVENTS, trackEvent } from "../src/utils/analytics";
 
 const ABOUT_META = STATIC_ROUTES_META['/about/'];
 
 const About = () => {
+  const [openFaq, setOpenFaq] = useState(0);
   const fadeIn = {
     initial: { opacity: 0, y: 16 },
     whileInView: { opacity: 1, y: 0 },
@@ -22,6 +25,7 @@ const About = () => {
         description={ABOUT_META.description}
         url="/about/"
         keywords={ABOUT_META.keywords}
+        faqs={ABOUT_FAQS}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto">
@@ -173,6 +177,12 @@ const About = () => {
               >
                 <span>Party &amp; Bulk Orders</span>
               </Link>
+              <Link
+                to="/office-lunch-navi-mumbai/"
+                className="btn-outline inline-flex py-3 px-6 text-xs uppercase tracking-wider font-bold"
+              >
+                <span>Office Lunch</span>
+              </Link>
             </div>
           </div>
 
@@ -317,10 +327,48 @@ const About = () => {
               href="https://wa.me/919325629256"
               target="_blank"
               rel="nofollow noopener noreferrer"
+              onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
               className="btn-outline py-3.5 px-7 text-xs uppercase tracking-wider font-bold justify-center"
             >
               Order on WhatsApp
             </a>
+          </div>
+        </div>
+
+        {/* About FAQs */}
+        <div className="mt-16 max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-heading text-[#181411] text-center mb-6">
+            About Bread &amp; Bite FAQs
+          </h2>
+          <div className="space-y-3">
+            {ABOUT_FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={idx} className="bg-white border border-[#EAE4DC] rounded-2xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full px-5 py-4 flex items-center justify-between text-left gap-4 cursor-pointer"
+                  >
+                    <span className="text-sm sm:text-base font-bold font-heading text-[#181411]">
+                      {faq.question}
+                    </span>
+                    <FaChevronDown
+                      size={11}
+                      className={`text-[#8C827A] shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#B84A1C]' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-[#574F4A] leading-relaxed border-t border-[#EAE4DC]/70">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

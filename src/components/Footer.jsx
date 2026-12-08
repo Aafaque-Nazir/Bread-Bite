@@ -4,6 +4,7 @@ import { SiSwiggy, SiZomato } from 'react-icons/si';
 import { NavLink } from 'react-router-dom';
 import { LOCATIONS } from '../../data/locations';
 import { ORDER_LINKS } from '../../data/orderLinks';
+import { EVENTS, trackEvent } from '../utils/analytics';
 
 const Footer = () => {
   return (
@@ -14,7 +15,7 @@ const Footer = () => {
           <div className="lg:col-span-4 space-y-6">
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 bg-white rounded-xl flex items-center justify-center p-2 shadow-xs border border-[#26211D]">
-                <img src="/Logo.png" alt="Bread & Bite" width={44} height={44} className="w-full h-full object-contain" />
+                <img src="/logo.webp" alt="Bread & Bite" width={44} height={44} className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
                 <span className="text-2xl font-bold tracking-tight text-white font-heading">
@@ -39,6 +40,7 @@ const Footer = () => {
                   href={ORDER_LINKS.swiggy}
                   target="_blank"
                   rel="nofollow noopener noreferrer"
+                  onClick={() => trackEvent(EVENTS.SWIGGY_CLICK)}
                   aria-label="Order Bread & Bite on Swiggy"
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#26211D] border border-white/10 text-white hover:border-[#FC8019] hover:bg-[#FC8019]/10 text-xs font-semibold transition-all group"
                 >
@@ -49,6 +51,7 @@ const Footer = () => {
                   href={ORDER_LINKS.zomato}
                   target="_blank"
                   rel="nofollow noopener noreferrer"
+                  onClick={() => trackEvent(EVENTS.ZOMATO_CLICK)}
                   aria-label="Order Bread & Bite on Zomato"
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#26211D] border border-white/10 text-white hover:border-[#E23744] hover:bg-[#E23744]/10 text-xs font-semibold transition-all group"
                 >
@@ -62,6 +65,7 @@ const Footer = () => {
                   href={ORDER_LINKS.whatsappUrl}
                   target="_blank"
                   rel="nofollow noopener noreferrer"
+                  onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
                   aria-label="Order on WhatsApp"
                   className="w-9 h-9 rounded-full bg-[#26211D] border border-white/5 flex items-center justify-center text-[#EAE4DC] hover:bg-[#25D366] hover:text-white transition-all"
                 >
@@ -108,6 +112,7 @@ const Footer = () => {
               {[
                 { name: 'Home', path: '/' },
                 { name: 'Kitchen Menu', path: '/menu/' },
+                { name: 'Office Lunch', path: '/office-lunch-navi-mumbai/' },
                 { name: 'Party & Bulk Orders', path: '/party-orders/' },
                 { name: 'Customer Reviews', path: '/reviews/' },
                 { name: 'About Our Kitchen', path: '/about/' },
@@ -172,7 +177,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2.5">
                 <FaPhoneAlt className="text-[#B84A1C] shrink-0" size={13} />
-                <a href="tel:+919325629256" className="hover:text-white transition-colors">
+                <a href="tel:+919325629256" onClick={() => trackEvent(EVENTS.PHONE_CLICK)} className="hover:text-white transition-colors">
                   +91 93256 29256
                 </a>
               </li>

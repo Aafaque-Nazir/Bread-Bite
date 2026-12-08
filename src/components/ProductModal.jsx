@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTimes, FaShoppingBag, FaCheckCircle, FaArrowRight } from 'react-icons/fa';
+import { FaTimes, FaShoppingBag, FaCheckCircle, FaArrowRight, FaWhatsapp } from 'react-icons/fa';
 import { useCart } from '../context/CartContext';
 import { useKitchenStatus } from '../hooks/useKitchenStatus';
+import { EVENTS, trackEvent } from '../utils/analytics';
 
 const ProductModal = ({ item, isOpen, onClose }) => {
   const { addToCart, cart, updateQuantity } = useCart();
@@ -182,12 +183,23 @@ const ProductModal = ({ item, isOpen, onClose }) => {
                       addToCart(item);
                       onClose();
                     }}
-                    className="btn-primary w-full py-3.5 text-xs font-bold uppercase tracking-wider"
+                    className="btn-primary w-full py-3.5 text-xs font-bold uppercase tracking-wider cursor-pointer"
                   >
                     <FaShoppingBag size={13} />
                     <span>Add to Bag • ₹{item.price}</span>
                   </button>
                 )}
+
+                <a
+                  href={`https://wa.me/919325629256?text=${encodeURIComponent(`Hi Bread & Bite, I want to order ${item.name} (₹${item.price}).`)}`}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
+                  onClick={() => trackEvent(EVENTS.WHATSAPP_ORDER_CLICK)}
+                  className="btn-outline w-full py-2.5 mt-2.5 text-xs font-bold uppercase tracking-wider"
+                >
+                  <FaWhatsapp size={13} />
+                  <span>{isKitchenOpen ? 'Quick Order on WhatsApp' : 'Pre-Order on WhatsApp'}</span>
+                </a>
 
                 {!isKitchenOpen && (
                   <p className="text-[10px] text-[#8C827A] text-center mt-2.5 font-medium">
